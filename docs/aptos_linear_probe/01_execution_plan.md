@@ -31,13 +31,13 @@ $python = '.\.venv\Scripts\python.exe'
 
 ## 階段二　先確認 100% 線性分類頭的效果
 
-開始階段二前，先用同一個虛擬環境安裝固定版本的分類與評估依賴，並確認相依性和模組載入路徑。
+開始階段二前，先用同一個虛擬環境安裝固定版本的依賴。套件索引未能提供原定的 scikit-learn，本次以 NumPy 實作同一個帶 L2 的五類 softmax 目標，使用 L-BFGS 配合回溯線搜尋。收斂以平均目標梯度的無窮範數 ≤ 1e-7 判定。
 
 ```powershell
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install -r docs/aptos_linear_probe/requirements-stage2.txt
 & $python -m pip check
-& $python -c "import numpy, scipy, sklearn; print(numpy.__version__, scipy.__version__, sklearn.__version__)"
+& $python -c "import numpy; print(numpy.__version__, numpy.__file__)"
 ```
 
 | 順序 | 實作與評估 | 交付 |
