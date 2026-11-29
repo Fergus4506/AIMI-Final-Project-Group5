@@ -6,6 +6,21 @@
 
 ## 階段一　固定切分、標註預算及驗證規則
 
+### 建立專案虛擬環境
+
+從 repo 根目錄以 Python 3.12 建立 `.venv`。建立後，安裝依賴、執行腳本及驗收一律使用 `.venv\Scripts\python.exe`。保持 `include-system-site-packages = false`。`.venv/` 已列入 Git 忽略。
+
+```powershell
+py -3.12 -m venv .venv
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r docs/aptos_linear_probe/requirements-stage1.txt
+& $python -m pip check
+```
+
+若 Windows 的 `py` 未登錄 Python 3.12，可用該版本的直譯器絕對路徑執行第一行的 `-m venv .venv`。
+
+### 核對輸入與建立清單
+
 1. 從 repo 根目錄進行。分支為 `experiment/aptos-linear-probe`，起點是前測提交 `55c2ce3`。本機既有輸入位於 `.worktrees/retfound-green/artifacts/`，新機器可依 [前測 README](../../README.md) 重建。stage3 與 stage4 是前測產物的目錄名。
 2. 唯讀載入 `stage3/aptos_reference.csv`、`aptos_test.csv`、`stage4/aptos_reference.npz`、`aptos_test.npz` 及各目錄的 `audit.json`。核對兩份清單與快取的 SHA-256、逐列 ID 與標籤、特徵有限值、影像及 pixel hash 跨組重複。預期形狀為 2,804 × 384 與 700 × 384。記錄 v0.1 權重雜湊、392 × 392 前處理與全圖平均池化設定。
 3. 保留原 700 張內測。建議從 2,804 張中分層留 421 張驗證（約 15%），其餘 **2,383 張為 100% 訓練池**。依各級樣本比例以最大餘數法分配整數張數，同餘數取較小等級。各級內先按 ID 排序，再以 NumPy default_rng(42) 按級別順序洗牌。若已知病人或重複群組需綁定，優先維持群組完整，記錄偏差後重算分母。
@@ -15,6 +30,15 @@
 **階段一產出**　在已忽略的 `artifacts/aptos_lp/<run_id>/` 保存 split 與 subset 清單、每級計數、輸入雜湊、環境與實驗設定。提交驗收 A1–A3，經確認後開始擬合。
 
 ## 階段二　先確認 100% 線性分類頭的效果
+
+開始階段二前，先用同一個虛擬環境安裝固定版本的分類與評估依賴，並確認相依性和模組載入路徑。
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+& $python -m pip install -r docs/aptos_linear_probe/requirements-stage2.txt
+& $python -m pip check
+& $python -c "import numpy, scipy, sklearn; print(numpy.__version__, scipy.__version__, sklearn.__version__)"
+```
 
 | 順序 | 實作與評估 | 交付 |
 |---|---|---|
