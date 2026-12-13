@@ -99,6 +99,10 @@
 
 詳見 [Stage 6.1 Checklist](24_stage6_1_checklist.md)。[Stage 6.1 已結案](25_stage6_1_record.md)，保留原決策，Stage 7 暫停。
 
+## Stage 6.2｜哪些分級界線適合共享資訊？
+
+詳見 [Stage 6.2 Checklist](28_stage6_2_checklist.md)。[6.2 審查完成](29_stage6_2_record.md)。6.3 實作需另行核准，Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。
