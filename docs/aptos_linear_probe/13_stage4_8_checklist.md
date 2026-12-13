@@ -95,6 +95,10 @@
 | 下一步與保留方法 | 10% A0、40% A1。Stage 7 待使用者確認 |
 | 確認人及日期 | Planner 複核 2026-12-13 |
 
+## Stage 6.1｜全圖與局部特徵的選擇性分級修正
+
+詳見 [Stage 6.1 Checklist](24_stage6_1_checklist.md)。[Stage 6.1 已結案](25_stage6_1_record.md)，保留原決策，Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。
