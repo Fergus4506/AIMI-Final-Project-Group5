@@ -1,0 +1,52 @@
+[
+  {
+    "index": 3,
+    "eligible": 501,
+    "raw_ineligible": 5
+  },
+  {
+    "index": 12,
+    "eligible": 429,
+    "raw_ineligible": 11
+  },
+  {
+    "index": 23,
+    "eligible": 428,
+    "raw_ineligible": 8
+  },
+  {
+    "index": 35,
+    "eligible": 458,
+    "raw_ineligible": 6
+  },
+  {
+    "index": 47,
+    "eligible": 409,
+    "raw_ineligible": 7
+  },
+  {
+    "index": 55,
+    "eligible": 393,
+    "raw_ineligible": 3
+  },
+  {
+    "index": 68,
+    "eligible": 508,
+    "raw_ineligible": 4
+  },
+  {
+    "index": 79,
+    "eligible": 429,
+    "raw_ineligible": 5
+  },
+  {
+    "index": 88,
+    "eligible": 428,
+    "raw_ineligible": 9
+  },
+  {
+    "index": 99,
+    "eligible": 417,
+    "raw_ineligible": 11
+  }
+]

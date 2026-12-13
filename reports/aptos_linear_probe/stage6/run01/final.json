@@ -1,0 +1,15 @@
+{
+  "config": {
+    "seed": 617,
+    "epochs": 20,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "mask": 470,
+    "patches": 784,
+    "batch": 32,
+    "checkpoint": "431de5dbc1bebbb32f60e2c0bcf8daa4f8bcbf06f7cb1e1dc97ec589713942e1"
+  },
+  "micro": 8,
+  "sha256": "b7aac200a503d03eaa802f82e6b673bd91f74a96d91b2afed9b8f1322f8ec314",
+  "seconds": 1859.6122384999762
+}

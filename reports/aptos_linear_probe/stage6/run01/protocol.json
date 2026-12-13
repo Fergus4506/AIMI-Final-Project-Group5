@@ -1,0 +1,25 @@
+{
+  "C_candidates": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "budgets": [
+    10,
+    40
+  ],
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "selection": "maximum validation accuracy, ties choose smaller C",
+  "gate": "stage5_audit.py criteria: zero recall blocks; >=2/3 paired accuracy wins; mean macro-F1 delta >= -1pp; and mean accuracy delta >=1pp or positive while at/above full-label LP accuracy",
+  "A0_reference": "A0 is required to match each archived Stage 5 B0 seed/budget metrics and predictions exactly",
+  "label_scope": "Stage 1 train labels only for the registered 10% and 40% subsets; validation labels for selection/evaluation; no test access",
+  "feature_sha256": {
+    "A0": "09b01ff30627d4723d8848fa7e16bf8e2198209147b00c98df0d82e889af242c",
+    "A1": "2296d609116fdd9f4a42d36ac2c8039789f684b820d1a4bc535ddedaba948e49"
+  }
+}
