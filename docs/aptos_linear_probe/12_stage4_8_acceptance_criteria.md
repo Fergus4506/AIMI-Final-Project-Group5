@@ -57,6 +57,10 @@ Stage 5 依序試每批 8、4、2、1 個視角。Stage 6 須完成反向傳播�
 | B3 輸給 B2 且訓練上升、驗證下降 | 退回 B2，保留過擬合紀錄 |
 | 補救後無方法通過 | 停止切塊擴充，以原全圖 LP 進入 Stage 6 的獨立比較 |
 
+## Stage 5.1｜分類頭收斂與公平比較
+
+詳見 [Stage 5.1 驗收標準](17_stage5_1_acceptance_criteria.md)。本階段為獨立探索，沿用 Stage 5 快取及原始紀錄。[Stage 5.1 已結案](19_stage5_1_record.md)，保留 B0，Stage 6 暫停。
+
 ## Stage 6｜自監督學習與遮罩策略
 
 - **技術驗收**：遮罩與教師 patch 對齊，排除 CLS、register tokens，梯度與損失有限且學生參數可更新。位置遭刪除時改用保留位置的 mask token。顯存不足先減批次並累積梯度。

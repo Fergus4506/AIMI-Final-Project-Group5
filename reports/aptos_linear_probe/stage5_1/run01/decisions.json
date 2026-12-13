@@ -1,0 +1,36 @@
+{
+  "10": {
+    "trigger": "B3",
+    "evidence": {
+      "B3": {
+        "platform": 2,
+        "grades": [
+          3,
+          4
+        ]
+      },
+      "B4": {
+        "platform": 3,
+        "grades": [
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "40": {
+    "trigger": "B3",
+    "evidence": {
+      "B3": {
+        "platform": 3,
+        "grades": [
+          3
+        ]
+      },
+      "B4": {
+        "platform": 3,
+        "grades": []
+      }
+    }
+  }
+}

@@ -67,6 +67,10 @@
 | 下一步與保留方法 | 保留 B0，Stage 6 獨立比較 A0–A2，不啟動 A3 |
 | 確認人及日期 | 2026-12-13 Planner 技術驗收，Stage 6 待確認 |
 
+## Stage 5.1｜分類頭收斂與公平比較
+
+詳見 [Stage 5.1 Checklist](18_stage5_1_checklist.md)。本階段為獨立探索，沿用 Stage 5 快取及原始紀錄。[Stage 5.1 已結案](19_stage5_1_record.md)，保留 B0，Stage 6 暫停。
+
 ## Stage 6｜自監督學習與遮罩策略
 
 - [ ] 6.1 核對未標註來源及雜湊，確認未使用預算外分級標籤。
