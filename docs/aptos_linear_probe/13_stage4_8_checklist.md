@@ -111,6 +111,10 @@
 
 詳見 [Stage 6.4 Checklist](38_stage6_4_checklist.md)。[實驗紀錄](39_stage6_4_record.md) · [完成清單](40_stage6_4_completed.md)。B 經核准延後，A、C、D 技術驗收通過，D 未達提報標準。Stage 7 暫停。
 
+## Stage 6.5｜訓練輪次與正則化
+
+詳見 [Stage 6.5 Checklist](43_stage6_5_checklist.md)。[實驗紀錄](44_stage6_5_record.md) · [完成清單](45_stage6_5_completed.md)。技術驗收通過，10% 主假設未通過。6.4B 延後，Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。

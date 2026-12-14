@@ -1,0 +1,11 @@
+budget,head,seeds_available,seeds_with_signal,late_classification_decline_evidence
+10,C-Match,3,2,True
+10,C-Mean,3,0,False
+10,C-Class,3,2,True
+10,C-CAB,3,1,False
+10,D-Count,3,2,True
+40,C-Match,3,3,True
+40,C-Mean,3,0,False
+40,C-Class,3,2,True
+40,C-CAB,3,2,True
+40,D-Count,3,3,True

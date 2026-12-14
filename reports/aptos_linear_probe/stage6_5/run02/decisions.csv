@@ -1,0 +1,3 @@
+﻿budget,analysis_role,C_Match_E_vs_F,C_Match_E_vs_A0,C_Match_E_vs_A1,C_Match_E_vs_C3,W_vs_F_stable_heads,EW_vs_E_stable_heads,fallback_method,C_Match_E_matches_full_LP_accuracy
+10,primary,False,True,False,False,,,A0,False
+40,feasibility,True,True,False,False,,,A1,False

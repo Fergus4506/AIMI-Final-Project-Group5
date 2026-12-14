@@ -1,0 +1,24 @@
+{
+  "approved": "2026-12-14",
+  "budget": 40,
+  "discarded_incomplete_checkpoints": 20,
+  "failed_disagreements": 2,
+  "failed_head": "C-CAB",
+  "fold": 0,
+  "inherited_checkpoints": 2160,
+  "original_repeat_max_abs_errors": [
+    0.18227040767669678,
+    0.13715887069702148
+  ],
+  "primary": "10% C-Match E vs F",
+  "rows": 193,
+  "run": "run02",
+  "seed": 17,
+  "seeds": [
+    17,
+    42,
+    2026
+  ],
+  "source_run": "run01",
+  "user_decision": "Keep 40% C-CAB as exploratory only. Verify original 6.4 models and retrain all paired arms deterministically."
+}

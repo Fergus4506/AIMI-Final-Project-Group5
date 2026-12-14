@@ -1,0 +1,11 @@
+{
+  "decisions": 2,
+  "gates": 56,
+  "historical_pairs_recomputed": true,
+  "interactions": 40,
+  "matrices": 139,
+  "pairs": 168,
+  "probabilities": 120,
+  "seal": "e9f52f0205e7cd39839421e50747950f883a3459a9ec8688e2a7352a7ac88782",
+  "utc": "2026-12-14T14:03:21.007129+00:00"
+}
