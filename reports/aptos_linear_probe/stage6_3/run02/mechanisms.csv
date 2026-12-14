@@ -1,0 +1,13 @@
+﻿budget,mechanism,controls,failed_controls,supports_claim
+10,fusion_over_single_models_and_partial_sharing,"D1,D2,P","D1,D2,P",False
+10,fusion_over_simple_weighting,"D3a,D3b,D3c","D3a,D3b,D3c",False
+10,weaker_side,D4,D4,False
+10,sample_size_shrinkage,D5,D5,False
+10,boundary_weight_assignment,D6-R,D6-R,False
+10,beyond_class_weighting,D0-W,D0-W,False
+40,fusion_over_single_models_and_partial_sharing,"D1,D2,P","D2,P",False
+40,fusion_over_simple_weighting,"D3a,D3b,D3c","D3a,D3b,D3c",False
+40,weaker_side,D4,D4,False
+40,sample_size_shrinkage,D5,D5,False
+40,boundary_weight_assignment,D6-R,D6-R,False
+40,beyond_class_weighting,D0-W,D0-W,False

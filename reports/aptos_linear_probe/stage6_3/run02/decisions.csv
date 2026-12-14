@@ -1,0 +1,3 @@
+﻿budget,analysis_role,candidate_gate,failed_required_controls,C4_stable_win,retained_method,hits,prediction_count,full_LP_gap_hits,full_LP_gap_pp,matches_full_LP_accuracy
+10,primary,False,"A0,C0,A1,C3",False,A0,1002,1263,51,4.038004750593824,False
+40,feasibility,False,"A0,C0,A1,C3",False,A1,1038,1263,15,1.187648456057007,False

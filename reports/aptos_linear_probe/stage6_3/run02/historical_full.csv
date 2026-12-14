@@ -1,0 +1,2 @@
+﻿method,selected_C,accuracy,macro_f1,recall0,recall1,recall2,recall3,recall4,hits,DR3_hits,DR3_support,DR2_to_DR3,DR3_to_DR2,errors_two_or_more_grades,grade_mae,sample_pairing
+Full LP,0.1,0.833729216152019,0.6672587513064316,0.9768518518518519,0.475,0.8738738738738738,0.3333333333333333,0.5151515151515151,351,7,21,1,13,21,0.2209026128266033,unavailable: archived aggregate metrics only

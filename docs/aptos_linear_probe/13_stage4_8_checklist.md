@@ -103,6 +103,10 @@
 
 詳見 [Stage 6.2 Checklist](28_stage6_2_checklist.md)。[6.2 審查完成](29_stage6_2_record.md)。6.3 實作需另行核准，Stage 7 暫停。
 
+## Stage 6.3｜少量標註下的自適應序位分類
+
+詳見 [Stage 6.3 Checklist](33_stage6_3_checklist.md)。[6.3 已結案](34_stage6_3_record.md)，[清單已完成](35_stage6_3_completed.md)。D6 未通過，Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。
