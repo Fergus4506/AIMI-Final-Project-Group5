@@ -82,6 +82,10 @@ Stage 5 依序試每批 8、4、2、1 個視角。Stage 6 須完成反向傳播�
 
 詳見 [Stage 6.3 驗收標準](32_stage6_3_acceptance_criteria.md)。[6.3 已結案](34_stage6_3_record.md)，[清單已完成](35_stage6_3_completed.md)。D6 未通過，Stage 7 暫停。
 
+## Stage 6.4｜少量標註下的類別平衡與空間注意力
+
+詳見 [Stage 6.4 驗收標準](37_stage6_4_acceptance_criteria.md)。[實驗紀錄](39_stage6_4_record.md) · [完成清單](40_stage6_4_completed.md)。B 經核准延後，A、C、D 技術驗收通過，D 未達提報標準。Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - **通過**：各預算的比較、三種子低預算結果、成本及測試設定齊全。10% 主分析必報。逐預算以平均驗證 Accuracy ≥ 全標註 LP 判為觀察追平，另列品質門檻。鎖定最低觀察追平預算。只有新法比 LP 更早達標時才歸因額外節省。

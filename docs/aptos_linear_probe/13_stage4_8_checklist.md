@@ -107,6 +107,10 @@
 
 詳見 [Stage 6.3 Checklist](33_stage6_3_checklist.md)。[6.3 已結案](34_stage6_3_record.md)，[清單已完成](35_stage6_3_completed.md)。D6 未通過，Stage 7 暫停。
 
+## Stage 6.4｜少量標註下的類別平衡與空間注意力
+
+詳見 [Stage 6.4 Checklist](38_stage6_4_checklist.md)。[實驗紀錄](39_stage6_4_record.md) · [完成清單](40_stage6_4_completed.md)。B 經核准延後，A、C、D 技術驗收通過，D 未達提報標準。Stage 7 暫停。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。

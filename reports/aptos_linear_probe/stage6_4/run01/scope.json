@@ -1,0 +1,14 @@
+{
+  "B_calibration_sha256": "af18343fe8a8d38d2b2b0a26a0a170592bd713748d915afde9d80c7a94ce8542",
+  "approved": "2026-12-14",
+  "conditional": "D",
+  "defer_B": true,
+  "expected_with_D": 126,
+  "expected_without_D": 96,
+  "reason": "User authorized validation, acceptance and commit without B after 29.02h training estimate exceeded 12h. CNN CAB effect unresolved.",
+  "required": [
+    "A",
+    "C"
+  ],
+  "run": "run01"
+}

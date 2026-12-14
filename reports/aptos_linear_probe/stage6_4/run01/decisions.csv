@@ -1,0 +1,3 @@
+﻿budget,analysis_role,A_Safe_vs_C0,A_Safe_vs_D0_W,A_Safe_vs_A_Acc,B_status,CAB_passing_contrasts,CAB_passes_both_contrasts,extra_spatial_features_gate,class_attention_gate,D_status,D_failed_mechanism_controls,D_failed_required_controls,D_mechanism_gate,D_candidate_gate,fallback_method
+10,primary,False,False,False,excluded,,False,False,False,evaluated,"C-Shared,C-Class,D-Half,D-Mean,D-Reverse,D-Rotate","C0,A1,C3",False,False,A0
+40,feasibility,False,False,False,excluded,,False,False,False,evaluated,"C-Class,D-Half,D-Mean,D-Reverse","C0,A1,C3,A-Safe",False,False,A1

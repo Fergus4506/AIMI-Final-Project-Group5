@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "delta_DR3": 1,
+      "delta_hits": 3,
+      "delta_macro_f1_pp": 5.5905027768390125,
+      "disagreements": 30,
+      "qualifies": true,
+      "seed": 17
+    },
+    {
+      "delta_DR3": 0,
+      "delta_hits": 4,
+      "delta_macro_f1_pp": 1.9114489885049324,
+      "disagreements": 41,
+      "qualifies": true,
+      "seed": 42
+    },
+    {
+      "delta_DR3": 1,
+      "delta_hits": 9,
+      "delta_macro_f1_pp": 5.289846837707573,
+      "disagreements": 33,
+      "qualifies": true,
+      "seed": 2026
+    }
+  ],
+  "trigger": true
+}
