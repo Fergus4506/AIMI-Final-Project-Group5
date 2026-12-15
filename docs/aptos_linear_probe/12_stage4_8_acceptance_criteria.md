@@ -94,6 +94,10 @@ Stage 5 依序試每批 8、4、2、1 個視角。Stage 6 須完成反向傳播�
 
 詳見 [Stage 6.6 驗收標準](47_stage6_6_acceptance_criteria.md)。已完成[驗收與實驗紀錄](49_stage6_6_record.md)及[執行清單](50_stage6_6_completed.md)。10% 主假設未通過。6.4B 延後，Stage 7 暫停。
 
+## Stage 6.7｜改善 D-Count 對 DR 3 的辨識
+
+詳見 [Stage 6.7 驗收標準](52_stage6_7_acceptance_criteria.md)。[已結案](54_stage6_7_record.md) · [完成清單](55_stage6_7_completed.md)。40% 依 G2 A 停損，10% 完成折外 A–C，驗證未解封，Stage 7 待另行核准。
+
 ## Stage 7｜標註效率與穩定性
 
 - **通過**：各預算的比較、三種子低預算結果、成本及測試設定齊全。10% 主分析必報。逐預算以平均驗證 Accuracy ≥ 全標註 LP 判為觀察追平，另列品質門檻。鎖定最低觀察追平預算。只有新法比 LP 更早達標時才歸因額外節省。

@@ -1,0 +1,29 @@
+{
+  "U10": [
+    0,
+    0,
+    0
+  ],
+  "U40": [
+    2,
+    2,
+    1
+  ],
+  "audit_seconds": 1.3798220999960904,
+  "independent": true,
+  "minimum": 7,
+  "reason": "G2 A: insufficient eligible DR3 misses",
+  "results": {
+    "confusion.csv": "850b0216faa0ab82023e6a225f1dafdb0b07b8fb56e455b82de6db2ff354d793",
+    "diagnosis.csv": "ac8b3565b9f60b56523cac2e5f5189b2e1e32714030404efd44281988a708143",
+    "distribution.csv": "e4c5c6874f9eedadc57a3352a151a3ea1ddc3c415488dd38c22c4a2e0349f5a5",
+    "replay.csv": "7584f04029d91450636254a8689f44c52100c921b7810fd62ce07d14fa655f97",
+    "summary.csv": "4d3e4f32b3cd225dc3eb175f404db41bd80c8fe4579a0c911a726e785d2243c4",
+    "supplement.csv": "5022e0aad3460925b11949de6801c66a2e103e88dcfa680863f340adfa14b03b",
+    "thresholds.csv": "b43267de4d2208e1c1ec2e33f4d394112edaba972e292a6195f5cf6e3417f69b"
+  },
+  "seal": "0153ec3cf08f4076ecd769e3ac6d8cef0ec2d7ebc483c6d2b5fe9e13a5791241",
+  "seconds": 0.4357486000008066,
+  "supplement": true,
+  "unsealed": false
+}

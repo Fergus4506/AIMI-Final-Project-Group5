@@ -119,6 +119,10 @@
 
 詳見 [Stage 6.6 Checklist](48_stage6_6_checklist.md)。已完成[驗收與實驗紀錄](49_stage6_6_record.md)及[執行清單](50_stage6_6_completed.md)。10% 主假設未通過。6.4B 延後，Stage 7 暫停。
 
+## Stage 6.7｜改善 D-Count 對 DR 3 的辨識
+
+詳見 [Stage 6.7 Checklist](53_stage6_7_checklist.md)。[已結案](54_stage6_7_record.md) · [完成清單](55_stage6_7_completed.md)。40% 依 G2 A 停損，10% 完成折外 A–C，驗證未解封，Stage 7 待另行核准。
+
 ## Stage 7｜標註效率與穩定性
 
 - [ ] 7.1 指定主要候選及對照，若無可用候選則記錄限制。
