@@ -1,0 +1,18 @@
+{
+  "gates": 32,
+  "independent": true,
+  "paired": 96,
+  "probabilities": 120,
+  "results": {
+    "val_confusion.csv": "27d41f9456089e4fc66ded1edd262281e5237d167454a961189fcf72044ef9f7",
+    "val_decisions.csv": "463833e1dd17531a8f9cb907978f773e9b84a74872de0ed2baaab67f86c7b8ee",
+    "val_dr2_confusion.csv": "e044811181764f9d1b1b3db92fb3e8410b53fb7f894b83d9cd3b7368e25f7d07",
+    "val_gates.csv": "d6293c5932e3084a198c86d3086a7d589d2c82ba9f125cf97b1006b9717ddf40",
+    "val_history.csv": "0edc6fa11686b192a5fbe95f75fa732747abc45d3d246fc7648a607c7867bb14",
+    "val_metrics.csv": "ba6e9a2dc881724af70703e8a39faa7a0e62f32524e78f14afd367c742365cb6",
+    "val_paired.csv": "e83c3cf4294e212d8c4fc9955a897f8d6873d1cd4fb2f8cd5f73560074cd52f8"
+  },
+  "seal": "008a254e6247e8e181d3f52e9cabb27972ee6fe804fcee502b2455a8c0098b09",
+  "seconds": 0.33588869999948656,
+  "utc": "2026-12-15T01:27:30.408836+00:00"
+}

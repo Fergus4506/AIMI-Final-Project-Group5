@@ -1,0 +1,5 @@
+﻿budget,head,primary,primary_effective,ensemble_only,dr3_noninferior_to_t0,class_contribution,shrinkage_benefit,t5_minus_t2_hits,t5c_minus_t2c_hits,scale_sensitive,hits,prediction_count,accuracy,macro_f1,hits3,support3,recall3,accuracy_target_hits,macro_f1_target,dr3_target_hits,accuracy_target_met,macro_f1_target_met,dr3_target_met,retained_fallback
+10,C-Match,True,False,False,False,False,False,1,-7,True,1013,1263,0.8020585906571654,0.5697408068492479,11,63,0.1746031746031746,1026,0.6,19,False,False,False,A0
+10,D-Count,False,,,True,,,5,0,True,1021,1263,0.8083927157561361,0.5920670008714719,16,63,0.25396825396825395,1026,0.6,19,False,False,False,
+40,C-Match,False,,,False,,,2,1,False,1056,1263,0.836104513064133,0.6643047912956573,20,63,0.31746031746031744,1053,0.67,29,True,False,False,A1
+40,D-Count,False,,,False,,,2,0,True,1067,1263,0.8448139350752177,0.6893375328499506,27,63,0.42857142857142855,1053,0.67,29,True,True,False,A1

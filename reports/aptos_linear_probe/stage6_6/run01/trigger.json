@@ -1,0 +1,38 @@
+{
+  "proceed": true,
+  "budget": 10,
+  "head": "C-Match",
+  "per_seed": [
+    {
+      "seed": 17,
+      "t5_minus_t0_hits": 3,
+      "t5_minus_t0_macro_f1": -0.000491611577857487,
+      "t5_minus_t0_dr3_hits": -1,
+      "qualifies": true,
+      "t5_minus_t2_hits": 0,
+      "t5_vs_t2_disagreements": 3
+    },
+    {
+      "seed": 42,
+      "t5_minus_t0_hits": 3,
+      "t5_minus_t0_macro_f1": 0.031600721039986845,
+      "t5_minus_t0_dr3_hits": 1,
+      "qualifies": true,
+      "t5_minus_t2_hits": 1,
+      "t5_vs_t2_disagreements": 9
+    },
+    {
+      "seed": 2026,
+      "t5_minus_t0_hits": 2,
+      "t5_minus_t0_macro_f1": 0.017827842012208495,
+      "t5_minus_t0_dr3_hits": 1,
+      "qualifies": true,
+      "t5_minus_t2_hits": -1,
+      "t5_vs_t2_disagreements": 3
+    }
+  ],
+  "qualifying_seeds": 3,
+  "total_t5_minus_t2_hits": 0,
+  "total_t5_vs_t2_disagreements": 15,
+  "stop_reasons": []
+}
