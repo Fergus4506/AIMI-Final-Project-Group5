@@ -1,0 +1,26 @@
+{
+  "independent": {
+    "bootstrap_draws": 2000,
+    "decisions": 12,
+    "paired_comparisons": 58,
+    "results": 122
+  },
+  "next_stage_config": "dfce91a00f1dc4a8342819dbe8de91e758035587aad26c75fe5f0796383619d1",
+  "reports": {
+    "val_accuracy.png": "7c3caa94686f79f033a9d574657ce0f99d2b068161abeb03cc4ef32b6a7ebb05",
+    "val_confusion.csv": "43e7d982cd5c7c3d2e67fe052a96e1a29d3eb9db9b577ce68045ec9def536b5a",
+    "val_curve.csv": "f61bdc30999d0c96026d253513be126a599d7eef569f94b5a4a045f1f75bffe7",
+    "val_decisions.csv": "00cfcdb27076cac77f616f2b39df0a124bdf56d2e95087c6600a45ef25a7f8ec",
+    "val_dr3_recall.png": "28745f2bc5b5a3b588cf2f0356e19224176f24031fa58681c9aaa6144604121f",
+    "val_label_costs.csv": "101c05547d926c961ab15db04002802cec61c2fd13ecb5b4c08ac5275367b788",
+    "val_lp.csv": "0ac40c4a35518ef15a4bad6177415b12095764566c2acba09825a5da93226246",
+    "val_macro_f1.png": "17fc5d75eac0acaf2ad4a3c4292ddf7166e82aa7d70191823ea1ca993a916492",
+    "val_metrics.csv": "1bfb79c47467fdbd5bba992404df09a815e77698f1e8efb3df10e6044b18475c",
+    "val_paired_decisions.csv": "42fd0833a190a9094be6d03e2bcb89ca6ae042ce0a35dca9a62c525a9a38308d",
+    "val_paired_seeds.csv": "0f9bf4c6b0427722149b88dc56283ae513b60c77177c571c8c60882e597e903f",
+    "val_paired_summary.csv": "d750daa657adb69f14542d00557f93b812485136486da5ba4b479aebc001f7a8",
+    "val_selection.json": "b17b3010f6ae138495a74fc1901901623c7c731f335557700a1456227d566902"
+  },
+  "seal": "a92272299f7ac8dc8a13d85737be7df6d58f179e1d417c0c78d51b7454f66364",
+  "utc": "2026-12-15T06:57:49.976171+00:00"
+}
