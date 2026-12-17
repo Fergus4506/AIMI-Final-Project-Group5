@@ -110,6 +110,10 @@ Stage 5 依序試每批 8、4、2、1 個視角。Stage 6 須完成反向傳播�
 
 詳見 [Stage 7.1 驗收標準](62_stage7_1_acceptance_criteria.md)。[驗收結果](65_stage7_1_checklist.md)。技術完成、資源可接受與替代資格分列。不得自行重開驗證真值或更換 Stage 8 方法。
 
+## Stage 7.2｜M8 與 2×2 消融分析
+
+[驗收規則](67_stage7_2_acceptance_criteria.md) · [執行紀錄](70_stage7_2_completed.md)。技術通過，四組簡單差均未達穩定勝出。
+
 ## Stage 8｜最終驗證與結論
 
 - **通過**：兩套測試結果、逐種子差值、配對區間、錯誤案例及限制齊全。不得以 5-NN 代替外部 LP。IDRiD 的 DR 1 僅 5 張，須列分子與分母。

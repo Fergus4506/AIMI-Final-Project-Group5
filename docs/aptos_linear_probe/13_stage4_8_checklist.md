@@ -150,6 +150,10 @@
 
 - [x] 已完成 [Stage 7.1 執行清單](65_stage7_1_checklist.md) 與[實驗紀錄](64_stage7_1_record.md)。新增開發驗證評分另行核准。
 
+## Stage 7.2｜M8 與 2×2 消融分析
+
+- [x] 已完成[原清單](68_stage7_2_checklist.md)、[分析](69_stage7_2_record.md)與[驗收](70_stage7_2_completed.md)。未啟動 Stage 8。
+
 ## Stage 8｜最終驗證與結論
 
 - [ ] 8.1 核對 Stage 7 鎖定清單與核准紀錄。

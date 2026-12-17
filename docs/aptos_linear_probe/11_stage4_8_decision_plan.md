@@ -188,6 +188,10 @@ B3、B4 使用相同損失與訓練預算，另列可訓練參數量。交付各
 
 詳見 [Stage 7.1 成本效益計畫](61_stage7_1_execution_plan.md)。[結案紀錄](64_stage7_1_record.md)。以 40% 為主，分開評估部署、建置與精簡方案。沿用 Stage 7 鎖定，Stage 8 另行核准。
 
+## Stage 7.2｜M8 與 2×2 消融分析
+
+[計畫](66_stage7_2_execution_plan.md) · [結案](69_stage7_2_record.md)。補齊 M8，保留 M6。
+
 ## Stage 8｜最終驗證與結論
 
 一次評估鎖定方案在 APTOS 700 張內測與 IDRiD 103 張外測的表現。兩個資料集各列全標註 LP、同預算 LP 與候選方法，分別呈現 Accuracy、Macro-F1、QWK、各級 Recall 及混淆矩陣。以真實等級分層，在同一批影像上配對重抽 2,000 次，種子共用重抽索引，先平均種子差值再估計 95% 區間。

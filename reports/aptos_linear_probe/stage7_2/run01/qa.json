@@ -1,0 +1,29 @@
+{
+  "seal": "a5a42d72eb7a8bbc8f38152bbdaf04066b71156f02e4452dbc5b2d2299951e9d",
+  "counts": [
+    216,
+    40,
+    111,
+    21,
+    33
+  ],
+  "checks": "passed",
+  "bootstrap": 2000,
+  "rng": 7007,
+  "rows": {
+    "metrics": 12,
+    "confusion": 12,
+    "paired_seeds": 63,
+    "contrasts": 21,
+    "changes": 12,
+    "gates": 4
+  },
+  "sha256": {
+    "changes.csv": "5823bc5e72f0ff029f7d867e0b605b4bf70a00fbfda4a3936851d9a7263ce191",
+    "confusion.csv": "163d65f97d2554b4fb6237a8fca604402acc94b3b9075e6991131428824fd782",
+    "contrasts.csv": "29ba0037a87598abccd5b1d86ab6ffe3820fcfcfe2c176e053cc0600889db1b6",
+    "gates.csv": "0a8bdc0e9fade1ceb5cfc910bc253eff1189593dc2ee235fd2b58abb70e3a4b5",
+    "metrics.csv": "dd833f6b970bae62f1d867ec2f56730bd2801bdfec5ac0c007d03d04aa30af23",
+    "paired_seeds.csv": "83e0fe8c9947b58d66e00d576bc184bb428fc118b96cbf24557aae29a9c5d6a1"
+  }
+}
