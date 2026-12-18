@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="1000" height="610">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="35" text-anchor="start" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="26" font-weight="700" fill="#142F45">不同訓練標註比例下的 QWK</text>
+<text x="960" y="35" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="400" fill="#506577">APTOS 開發集  /  421 張</text>
+<path d="M45 86 L75 86" stroke="#355A99" stroke-width="3"/>
+<rect x="54" y="80" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="84" y="86" text-anchor="start" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">原始線性分類器（A0 LP）</text>
+<path d="M345 86 L375 86" stroke="#00766C" stroke-width="3"/>
+<circle cx="360" cy="86" r="6" fill="#00766C" stroke="white"/>
+<text x="384" y="86" text-anchor="start" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">研究方法（A1 + D-Count + T5）</text>
+<text x="955" y="86" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#A54921">– –  全標註 LP 基準  0.8907</text>
+<path d="M96 460.0 L955 460.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="460.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.78</text>
+<path d="M96 418.0 L955 418.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="418.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.80</text>
+<path d="M96 376.0 L955 376.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="376.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.82</text>
+<path d="M96 334.0 L955 334.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="334.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.84</text>
+<path d="M96 292.0 L955 292.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="292.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.86</text>
+<path d="M96 250.0 L955 250.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="250.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.88</text>
+<path d="M96 208.0 L955 208.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="208.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.90</text>
+<path d="M96 166.0 L955 166.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="166.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.92</text>
+<path d="M96 124.0 L955 124.0" stroke="#DCE6ED" stroke-width="1"/>
+<text x="80" y="124.0" text-anchor="end" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">0.94</text>
+<path d="M96 227.45 L104 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M110 227.45 L118 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M124 227.45 L132 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M138 227.45 L146 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M152 227.45 L160 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M166 227.45 L174 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M180 227.45 L188 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M194 227.45 L202 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M208 227.45 L216 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M222 227.45 L230 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M236 227.45 L244 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M250 227.45 L258 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M264 227.45 L272 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M278 227.45 L286 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M292 227.45 L300 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M306 227.45 L314 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M320 227.45 L328 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M334 227.45 L342 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M348 227.45 L356 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M362 227.45 L370 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M376 227.45 L384 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M390 227.45 L398 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M404 227.45 L412 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M418 227.45 L426 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M432 227.45 L440 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M446 227.45 L454 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M460 227.45 L468 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M474 227.45 L482 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M488 227.45 L496 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M502 227.45 L510 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M516 227.45 L524 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M530 227.45 L538 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M544 227.45 L552 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M558 227.45 L566 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M572 227.45 L580 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M586 227.45 L594 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M600 227.45 L608 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M614 227.45 L622 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M628 227.45 L636 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M642 227.45 L650 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M656 227.45 L664 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M670 227.45 L678 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M684 227.45 L692 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M698 227.45 L706 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M712 227.45 L720 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M726 227.45 L734 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M740 227.45 L748 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M754 227.45 L762 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M768 227.45 L776 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M782 227.45 L790 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M796 227.45 L804 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M810 227.45 L818 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M824 227.45 L832 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M838 227.45 L846 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M852 227.45 L860 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M866 227.45 L874 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M880 227.45 L888 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M894 227.45 L902 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M908 227.45 L916 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M922 227.45 L930 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M936 227.45 L944 227.45" stroke="#A54921" stroke-width="2"/>
+<path d="M145 409.37 L333 361.51" stroke="#355A99" stroke-width="3"/>
+<path d="M333 361.51 L521 301.11" stroke="#355A99" stroke-width="3"/>
+<path d="M521 301.11 L709 260.77" stroke="#355A99" stroke-width="3"/>
+<path d="M709 260.77 L897 227.45" stroke="#355A99" stroke-width="3"/>
+<rect x="139" y="403.37" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="145" y="430.37" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">0.8041</text>
+<rect x="327" y="355.51" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="333" y="382.51" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">0.8269</text>
+<rect x="515" y="295.11" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="521" y="322.11" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">0.8557</text>
+<rect x="703" y="254.76999999999998" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="709" y="281.77" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">0.8749</text>
+<rect x="891" y="221.45" width="12" height="12" fill="#355A99" stroke="white"/>
+<text x="897" y="248.45" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#355A99">0.8907</text>
+<path d="M145 327.74 L333 275.84" stroke="#00766C" stroke-width="3"/>
+<path d="M333 275.84 L521 242.41" stroke="#00766C" stroke-width="3"/>
+<path d="M521 242.41 L709 220.09" stroke="#00766C" stroke-width="3"/>
+<path d="M709 220.09 L897 182.12" stroke="#00766C" stroke-width="3"/>
+<circle cx="145" cy="327.74" r="6" fill="#00766C" stroke="white"/>
+<text x="145" y="305.74" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">0.8430</text>
+<circle cx="333" cy="275.84" r="6" fill="#00766C" stroke="white"/>
+<text x="333" y="253.83999999999997" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">0.8677</text>
+<circle cx="521" cy="242.41" r="6" fill="#00766C" stroke="white"/>
+<text x="521" y="208.41" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">0.8836</text>
+<circle cx="709" cy="220.09" r="6" fill="#00766C" stroke="white"/>
+<text x="709" y="198.09" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">0.8942</text>
+<circle cx="897" cy="182.12" r="6" fill="#00766C" stroke="white"/>
+<text x="897" y="160.12" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#00766C">0.9123</text>
+<text x="145" y="484" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="18" font-weight="700" fill="#142F45">5%</text>
+<text x="145" y="509" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#506577">119 張</text>
+<text x="333" y="484" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="18" font-weight="700" fill="#142F45">10%</text>
+<text x="333" y="509" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#506577">238 張</text>
+<text x="521" y="484" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="18" font-weight="700" fill="#142F45">20%</text>
+<text x="521" y="509" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#506577">476 張</text>
+<text x="709" y="484" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="18" font-weight="700" fill="#142F45">40%</text>
+<text x="709" y="509" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#506577">953 張</text>
+<text x="897" y="484" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="18" font-weight="700" fill="#142F45">100%</text>
+<text x="897" y="509" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="14" font-weight="400" fill="#506577">2,383 張</text>
+<text x="522" y="541" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="16" font-weight="700" fill="#142F45">訓練標註比例與張數</text>
+<path d="M40 562 L960 562" stroke="#DCE6ED" stroke-width="1"/>
+<text x="500" y="584" text-anchor="middle" dominant-baseline="central" font-family="Microsoft JhengHei, Noto Sans CJK TC, sans-serif" font-size="15" font-weight="400" fill="#506577">QWK 越高代表分級越一致。各點為三個種子的平均值，全標註 LP 使用單一固定模型。</text>
+</svg>

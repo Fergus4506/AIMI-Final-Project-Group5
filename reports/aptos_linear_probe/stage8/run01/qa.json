@@ -1,0 +1,44 @@
+{
+  "stage": 8,
+  "base": "280a56b",
+  "review": "independent G0-G5 passed",
+  "single_use": {
+    "aptos": 1,
+    "idrid": 1
+  },
+  "groups": 14,
+  "images": 803,
+  "predictions": 5621,
+  "blind_seal": "fbdd503f38cdef295fed072b2e8b547127390d15bf8717a3b02a467a60d66836",
+  "max_error": 2.220446049250313e-16,
+  "metrics_recomputed": true,
+  "resampling": {
+    "draws": 2000,
+    "seed": 7007,
+    "method": "stratified paired PCG64"
+  },
+  "technical": "passed through G5",
+  "primary": "observed catch-up only",
+  "same_budget": "APTOS positive, IDRiD negative",
+  "external_quality": "failed",
+  "internal_quality": "passed",
+  "zero_recall": [
+    "IDRiD M1 DR1",
+    "IDRiD M0 all seeds DR1",
+    "IDRiD M6 17 DR3"
+  ],
+  "report_rebuilt_identically": true,
+  "csv_sha256_lf": {
+    "cases.csv": "7a2e3e7c917e615a1ccc52a7073a5c8b62a20d95fdaa9afa9670b6e7cc0e74e2",
+    "changes.csv": "a998978358bce697f6b3b5f0cbfdb7de8fb86edb71387995a8742065a0dbc3df",
+    "confusion.csv": "4da25261248cf94d5d11f2015dff65d7518ac0ae5bb861ab525d0793e2d396d2",
+    "contrasts.csv": "05095053946a3503f6cfd819676da7cf94dac77d94540a6dccd311723c5b6da0",
+    "errors.csv": "ab8cc7e782ec2819d78a9c64065bab5550ffc9014688f55bb979747a13ce9b82",
+    "metrics.csv": "adf8570f5dad760067618ead339f028946b9d7648e0b3a6e42e3370b6e9ef4d8",
+    "paired_seeds.csv": "ffd7865a1feee932a665d11d3ea2790dcd8d62078a6cb9cf7e5a9ad538ee9093",
+    "summary.csv": "e171fe1c78f32494917d0f4c7a8d495b7de27706b5ed32907b17f1626b483977"
+  },
+  "exceptions": [
+    "Synthetic temp rename WinError 650; passed on project volume. No scoring interruption."
+  ]
+}

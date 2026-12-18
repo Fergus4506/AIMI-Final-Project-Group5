@@ -1,0 +1,15 @@
+dataset,model,dr32,dr23,severe
+aptos,M1,17,7,32
+aptos,M0_17,12,6,43
+aptos,M0_42,14,15,35
+aptos,M0_2026,25,1,33
+aptos,M6_17,14,5,26
+aptos,M6_42,18,10,29
+aptos,M6_2026,11,11,31
+idrid,M1,14,0,26
+idrid,M0_17,9,1,24
+idrid,M0_42,8,0,27
+idrid,M0_2026,14,0,26
+idrid,M6_17,12,0,18
+idrid,M6_42,10,0,28
+idrid,M6_2026,15,0,33
