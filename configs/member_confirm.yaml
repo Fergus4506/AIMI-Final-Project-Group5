@@ -1,0 +1,34 @@
+# ===== CORN 驗證實驗（2026-12-14）：全新的 5 個 seed，不與探索階段的 17 / 42 / 2026 合併 =====
+# 先執行 python -m scripts.make_confirm_splits 產生新 seed 的標註子集
+# 判斷規則（開跑前寫定，只看 APTOS val Macro-F1，每個 seed 先取 10% 與 100% 的平均再配對比較）：
+#   兩個條件都成立才改用 CORN：(1) 5 個 seed 平均差 >= +0.01；(2) 5 個 seed 中至少 4 個為正
+#   任一不成立就維持 pt3。測試集只用來回報，不參與決定
+# 次要觀察（探索階段看到的線索，分開回報）：三個測試集的 QWK 與 Macro-F1、第 3 級 recall、10% 的第 4 級 recall
+run_group: 2026-12-14_member_confirm
+
+backbones: [retfound_green]
+label_fracs: [0.1, 1.0]
+seeds: [101, 102, 103, 104, 105]
+
+common:                           # 與 configs/member.yaml 相同
+  data: {splits_dir: data/splits_member, augment: false}
+  model: {train_mode: lp}
+  train: {class_weight: none, head_lr: 3.0e-3}
+
+variants:                         # 與 configs/member.yaml 的同名設定相同
+  pt3:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+  pt3_corn:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3, loss: corn}
+
+# ===== 解凍 6 個 block 驗證（2026-12-15）：同樣 5 個新 seed，對照組是上面已跑完的 pt3 =====
+# 判斷規則與 CORN 相同（開跑前寫定）：APTOS val Macro-F1，每個 seed 先取 10% 與 100% 平均再配對；
+#   (1) 平均差 >= +0.01 且 (2) 5 個 seed 至少 4 個為正，兩者都成立才改用 6 個 block；否則維持 pt3
+# 次要觀察（分開回報，不參與決定）：三個測試集的 Macro-F1 / QWK、第 3 級 recall
+# 探索階段（seed 17/42/2026）看到的疑慮：驗證集較高但測試集沒有跟著提高、第 3 級 recall 較低
+extra_variants:                   # 與 configs/member.yaml 的同名設定相同
+  pt6:
+    model: {train_mode: partial, unfreeze_blocks: 6}
+    train: {head_lr: 1.0e-3}

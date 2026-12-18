@@ -1,0 +1,24 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=130 類別分布=[64, 13, 35, 7, 11] aptos_val=366 aptos_test=733 idrid=455 ddr=3757
+[model] retfound_green stages=12 可訓練參數=5.33M SME=True USCG=False HDC=False MixStyle=False
+step   100 | ce_init=0.7555 ce_freq=0.7683 | val F1=0.4817 QWK=0.8492 * | 85s
+step   200 | ce_init=0.0790 ce_freq=0.0990 | val F1=0.4204 QWK=0.8425 | 115s
+step   300 | ce_init=0.0244 ce_freq=0.0364 | val F1=0.5174 QWK=0.8641 * | 146s
+step   400 | ce_init=0.0051 ce_freq=0.0064 | val F1=0.5185 QWK=0.8668 * | 176s
+step   500 | ce_init=0.0000 ce_freq=0.0000 | val F1=0.5367 QWK=0.8795 * | 207s
+step   600 | ce_init=0.0015 ce_freq=0.0162 | val F1=0.5664 QWK=0.8814 * | 238s
+step   700 | ce_init=0.0296 ce_freq=0.0372 | val F1=0.5440 QWK=0.8534 | 268s
+step   800 | ce_init=0.0029 ce_freq=0.0079 | val F1=0.4660 QWK=0.8491 | 299s
+step   900 | ce_init=0.0128 ce_freq=0.0232 | val F1=0.5042 QWK=0.8731 | 330s
+step  1000 | ce_init=0.0150 ce_freq=0.0172 | val F1=0.5357 QWK=0.8789 | 360s
+step  1100 | ce_init=0.0108 ce_freq=0.0132 | val F1=0.4656 QWK=0.8305 | 391s
+step  1200 | ce_init=0.0029 ce_freq=0.0055 | val F1=0.5080 QWK=0.8599 | 421s
+step  1300 | ce_init=0.0003 ce_freq=0.0000 | val F1=0.4987 QWK=0.8569 | 452s
+step  1400 | ce_init=0.0000 ce_freq=0.0000 | val F1=0.4955 QWK=0.8558 | 482s
+step  1500 | ce_init=0.0000 ce_freq=0.0000 | val F1=0.4971 QWK=0.8543 | 513s
+step  1600 | ce_init=0.0029 ce_freq=0.0022 | val F1=0.5010 QWK=0.8536 | 543s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1600 停止
+[final] aptos_val  Macro-F1=0.5664 QWK=0.8814 recall=[0.972, 0.568, 0.64, 0.158, 0.467]
+[final] aptos_test Macro-F1=0.5749 QWK=0.8708 recall=[0.958, 0.473, 0.67, 0.282, 0.508]
+[final] idrid      Macro-F1=0.4777 QWK=0.7848 recall=[0.698, 0.591, 0.583, 0.214, 0.516]
+[final] ddr        Macro-F1=0.4359 QWK=0.6984 recall=[0.893, 0.328, 0.348, 0.141, 0.569]

@@ -1,0 +1,20 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[model] retfound_green stages=12 可訓練參數=1.33M SME=True USCG=True HDC=True MixStyle=False
+step   100 | ce_init=0.9891 ce_freq=0.9845 emb=0.0780 feat=0.0492 gate=0.9994 gate_s=0.0012 | val F1=0.3739 QWK=0.7803 * | 97s
+step   200 | ce_init=0.4211 ce_freq=0.4216 emb=0.0844 feat=0.0525 gate=0.9981 gate_s=0.0039 | val F1=0.4898 QWK=0.7477 * | 138s
+step   300 | ce_init=0.2503 ce_freq=0.2596 emb=0.0896 feat=0.0530 gate=0.9910 gate_s=0.0189 | val F1=0.4690 QWK=0.7607 | 179s
+step   400 | ce_init=0.0917 ce_freq=0.0994 emb=0.1077 feat=0.0510 gate=0.9704 gate_s=0.0627 | val F1=0.4111 QWK=0.7857 | 220s
+step   500 | ce_init=0.0241 ce_freq=0.0303 emb=0.1281 feat=0.0491 gate=0.9539 gate_s=0.0981 | val F1=0.4204 QWK=0.7879 | 261s
+step   600 | ce_init=0.0056 ce_freq=0.0067 emb=0.1336 feat=0.0461 gate=0.9450 gate_s=0.1165 | val F1=0.3846 QWK=0.7887 | 302s
+step   700 | ce_init=0.0030 ce_freq=0.0038 emb=0.1366 feat=0.0449 gate=0.9396 gate_s=0.1265 | val F1=0.3871 QWK=0.7894 | 343s
+step   800 | ce_init=0.0018 ce_freq=0.0025 emb=0.1321 feat=0.0430 gate=0.9357 gate_s=0.1339 | val F1=0.3804 QWK=0.7880 | 384s
+step   900 | ce_init=0.0025 ce_freq=0.0034 emb=0.1306 feat=0.0422 gate=0.9321 gate_s=0.1404 | val F1=0.3823 QWK=0.7899 | 425s
+step  1000 | ce_init=0.0010 ce_freq=0.0013 emb=0.1294 feat=0.0408 gate=0.9283 gate_s=0.1472 | val F1=0.3841 QWK=0.7984 | 465s
+step  1100 | ce_init=0.0007 ce_freq=0.0009 emb=0.1216 feat=0.0392 gate=0.9259 gate_s=0.1513 | val F1=0.3731 QWK=0.7890 | 506s
+step  1200 | ce_init=0.0007 ce_freq=0.0010 emb=0.1163 feat=0.0377 gate=0.9234 gate_s=0.1547 | val F1=0.3731 QWK=0.7890 | 548s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1200 停止
+[final] aptos_val  Macro-F1=0.4898 QWK=0.7477 recall=[0.991, 0.175, 0.802, 0.19, 0.182]
+[final] aptos_test Macro-F1=0.4491 QWK=0.7614 recall=[0.997, 0.118, 0.81, 0.114, 0.167]
+[final] idrid      Macro-F1=0.2162 QWK=0.4169 recall=[0.992, 0.0, 0.34, 0.036, 0.031]
+[final] ddr        Macro-F1=0.2649 QWK=0.3601 recall=[0.993, 0.0, 0.153, 0.268, 0.088]

@@ -1,0 +1,102 @@
+# ===== SSUG-Cls 預設設定 =====
+# 各實驗只覆寫需要改的欄位（見 configs/ablation.yaml）
+
+seed: 0
+output_root: runs            # Kaggle 請改成 /kaggle/working/runs
+
+data:
+  splits_dir: data/splits    # prepare_data.py 產生的 CSV
+  img_size: 224
+  num_classes: 5
+  augment: true              # 隨機裁切、翻轉、旋轉；false = 訓練影像只縮放（組員協定）
+  rotate_deg: 180            # 旋轉增強的角度範圍 ±度
+  rotate_interp: nearest     # 旋轉增強的插值：nearest（主網格用的設定）/ bilinear（較不破壞小病灶）
+  num_workers: 6             # 實測（12 核 CPU）：6 個 worker 讀 512px 快取約 600 img/s；Windows 每多一個 worker 啟動多約 4 秒
+  label_frac: 1.0            # 0.05 / 0.10 / 0.25 / 1.0
+  # 外部測試集（僅測試，不參與訓練或挑模型）
+  external: [idrid, ddr]
+
+model:
+  backbone: resnet18         # 對應 backbones 區塊的 key
+  train_mode: partial        # lp: 全凍結 / partial: 解凍最後 unfreeze_last 個 stage / full
+  unfreeze_last: 1
+  grad_checkpoint: 0         # 雙分支訓練時前幾個 stage 用重算換記憶體（0 = 關閉；不影響梯度）
+  dropout: 0.0
+
+# backbone 定義：timm 模型名稱、權重來源、正規化參數
+backbones:
+  resnet18:
+    timm_name: resnet18.a1_in1k
+    pretrained: true
+    checkpoint: null
+    img_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  convnext_tiny:
+    timm_name: convnext_tiny.fb_in1k
+    pretrained: true
+    checkpoint: null
+    img_size: 224
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  retfound_green:
+    # 依官方 README（github.com/justinengelmann/RETFound_Green）：
+    #   timm.create_model('vit_small_patch14_reg4_dinov2', img_size=(392,392), num_classes=0, checkpoint_path=...)
+    #   rfg.global_pool = 'avg'；正規化 mean/std 皆為 0.5
+    # 權重：https://github.com/justinengelmann/RETFound_Green/releases/download/v0.1/retfoundgreen_statedict.pth
+    timm_name: vit_small_patch14_reg4_dinov2
+    pretrained: false
+    checkpoint: weights/retfoundgreen_statedict.pth
+    img_size: 392
+    global_pool: avg
+    mean: [0.5, 0.5, 0.5]
+    std: [0.5, 0.5, 0.5]
+
+# ===== 方案 B 的三個模組 =====
+sme:
+  enabled: false
+  n_bins: 64                 # 半徑分箱數
+  band: [0.25, 0.45]         # 外推頻帶（正規化半徑，1 = 軸向 Nyquist）；論文設定
+  momentum: 0.99             # EMA
+  gamma: [1.0, 1.0]          # 外推強度範圍（官方訓練程式用 [0.8, 1.5]，見 src/sme_official.py）
+  smooth: 5                  # z 沿半徑方向的平滑視窗
+  mode: replace              # replace: 頻帶內振幅換成模板（官方作法）/ shift: 只換半徑平均，保留角向細節 / relative: 以每張圖自己為中心加擾動
+  channel_shared: false      # true: 三通道共用同一個 z（只擾動亮度，較不破壞病灶顏色）
+
+uscg:
+  enabled: false
+  reduction: 4
+  min_hidden: 16
+  init_strength: 0.001       # warm start：sigmoid(θ) 初值，門控一開始幾乎等於 1
+  lr: 1.0e-2                 # 門控專用學習率、不加 weight decay（與論文不同：lr=1e-4 時 θ 3000 步內幾乎不動，門控停在 0.9996）
+  infer: skip                # skip: 推論不使用門控（官方作法）/ both: 另外評估推論保留門控的分數（測試影像也過 SME 以計算門控）
+
+hdc:
+  enabled: false
+  lambda: 0.1                # λ1
+  lambda_logit: 0.0          # 分類延伸：logits 一致性（對稱 KL），0 = 關閉
+
+mixstyle:
+  enabled: false             # 原本 Option 1 的對照組
+  p: 0.5
+  alpha: 0.1
+  after_stages: [0, 1]
+
+train:
+  batch_size: 32
+  max_steps: 3000            # 以步數而非 epoch 控制，讓不同標註比例的更新次數相同
+  patience_steps: 1000       # early stopping：連續這麼多步 val Macro-F1 沒進步就停止（0 = 關閉）
+  eval_every: 100
+  warmup_steps: 100
+  lr: 1.0e-4                 # backbone 與門控
+  layer_decay: 1.0           # 逐層遞減學習率：每往前一個 stage 乘一次（1 = 關閉）
+  head_lr: 1.0e-3
+  dual_ce: sum               # 雙分支 CE 合併方式：sum（論文）或 mean（梯度量級同 baseline）
+  weight_decay: 0.05
+  loss: ce                   # ce / ce_emd（CE + λ·EMD²）/ corn（有順序的二元問題），見 src/losses.py
+  emd_lambda: 1.0
+  class_weight: balanced     # balanced / none
+  label_smoothing: 0.0
+  amp: true
+  grad_clip: 1.0
+  keep_checkpoints: false    # 216 組實驗的權重很佔空間；評估完預設刪除

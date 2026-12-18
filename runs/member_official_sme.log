@@ -1,0 +1,227 @@
+共 6 組實驗 → runs\2026-12-12_member
+
+[1/6] ===== retfound_green_pt3_ssug_official_f0.1_s17 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.6095 ce_freq=0.6032 emb=0.4625 feat=0.2533 gate=0.9995 gate_s=0.0011 | val F1=0.5443 QWK=0.7781 * | 保留門控 F1=0.5458 QWK=0.7815 * | 116s
+step   200 | ce_init=0.0302 ce_freq=0.0398 emb=0.3420 feat=0.2275 gate=0.9992 gate_s=0.0015 | val F1=0.4566 QWK=0.8454 | 保留門控 F1=0.4566 QWK=0.8454 | 179s
+step   300 | ce_init=0.0053 ce_freq=0.0074 emb=0.1309 feat=0.1828 gate=0.9986 gate_s=0.0025 | val F1=0.5493 QWK=0.8218 * | 保留門控 F1=0.5474 QWK=0.8209 * | 242s
+step   400 | ce_init=0.0001 ce_freq=0.0001 emb=0.0479 feat=0.1449 gate=0.9917 gate_s=0.0103 | val F1=0.5128 QWK=0.8226 | 保留門控 F1=0.5168 QWK=0.8377 | 305s
+step   500 | ce_init=0.0001 ce_freq=0.0001 emb=0.0230 feat=0.1006 gate=0.9322 gate_s=0.0754 | val F1=0.4917 QWK=0.7979 | 保留門控 F1=0.5090 QWK=0.8417 | 368s
+step   600 | ce_init=0.0216 ce_freq=0.0206 emb=0.0377 feat=0.0929 gate=0.8770 gate_s=0.1370 | val F1=0.5068 QWK=0.8111 | 保留門控 F1=0.5286 QWK=0.8080 | 430s
+step   700 | ce_init=0.0002 ce_freq=0.0001 emb=0.0159 feat=0.0846 gate=0.8586 gate_s=0.1579 | val F1=0.5232 QWK=0.8356 | 保留門控 F1=0.5067 QWK=0.8330 | 493s
+step   800 | ce_init=0.0001 ce_freq=0.0001 emb=0.0074 feat=0.0717 gate=0.8320 gate_s=0.1855 | val F1=0.5107 QWK=0.8372 | 保留門控 F1=0.5206 QWK=0.8431 | 556s
+step   900 | ce_init=0.0000 ce_freq=0.0000 emb=0.0053 feat=0.0624 gate=0.8066 gate_s=0.2146 | val F1=0.5099 QWK=0.8464 | 保留門控 F1=0.5016 QWK=0.8418 | 619s
+step  1000 | ce_init=0.0000 ce_freq=0.0000 emb=0.0047 feat=0.0536 gate=0.7796 gate_s=0.2495 | val F1=0.5288 QWK=0.8466 | 保留門控 F1=0.5255 QWK=0.8322 | 682s
+step  1100 | ce_init=0.0660 ce_freq=0.0568 emb=0.0214 feat=0.0709 gate=0.8020 gate_s=0.2284 | val F1=0.5035 QWK=0.8113 | 保留門控 F1=0.4927 QWK=0.8227 | 746s
+step  1200 | ce_init=0.0009 ce_freq=0.0034 emb=0.0088 feat=0.0690 gate=0.8096 gate_s=0.2196 | val F1=0.4987 QWK=0.8310 | 保留門控 F1=0.5310 QWK=0.8542 | 809s
+step  1300 | ce_init=0.0000 ce_freq=0.0000 emb=0.0045 feat=0.0622 gate=0.7988 gate_s=0.2322 | val F1=0.4951 QWK=0.8261 | 保留門控 F1=0.5074 QWK=0.8480 | 873s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1300 停止
+[final] aptos_val  Macro-F1=0.5493 QWK=0.8218 recall=[0.972, 0.4, 0.811, 0.143, 0.333]
+[final] aptos_test Macro-F1=0.5590 QWK=0.8621 recall=[0.986, 0.441, 0.815, 0.086, 0.407]
+[final] idrid      Macro-F1=0.3850 QWK=0.6336 recall=[0.969, 0.273, 0.545, 0.0, 0.344]
+[final] ddr        Macro-F1=0.2730 QWK=0.3104 recall=[0.998, 0.026, 0.127, 0.0, 0.274]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.5493 保留門控 F1=0.5474
+[infer] ckpt_skip aptos_test 略過門控 F1=0.5590 保留門控 F1=0.5585
+[infer] ckpt_skip idrid      略過門控 F1=0.3850 保留門控 F1=0.3863
+[infer] ckpt_skip ddr        略過門控 F1=0.2730 保留門控 F1=0.2714
+[infer] ckpt_gate aptos_val  略過門控 F1=0.5493 保留門控 F1=0.5474
+[infer] ckpt_gate aptos_test 略過門控 F1=0.5590 保留門控 F1=0.5585
+[infer] ckpt_gate idrid      略過門控 F1=0.3850 保留門控 F1=0.3863
+[infer] ckpt_gate ddr        略過門控 F1=0.2730 保留門控 F1=0.2714
+
+[2/6] ===== retfound_green_pt3_ssug_official_f0.1_s42 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.6352 ce_freq=0.6140 emb=0.4600 feat=0.2461 gate=0.9995 gate_s=0.0010 | val F1=0.5783 QWK=0.8188 * | 保留門控 F1=0.5783 QWK=0.8188 * | 102s
+step   200 | ce_init=0.0513 ce_freq=0.0475 emb=0.3840 feat=0.2238 gate=0.9993 gate_s=0.0013 | val F1=0.5151 QWK=0.8521 | 保留門控 F1=0.5211 QWK=0.8561 | 147s
+step   300 | ce_init=0.0080 ce_freq=0.0111 emb=0.1473 feat=0.1814 gate=0.9987 gate_s=0.0024 | val F1=0.5115 QWK=0.8454 | 保留門控 F1=0.5135 QWK=0.8462 | 193s
+step   400 | ce_init=0.0001 ce_freq=0.0001 emb=0.0475 feat=0.1455 gate=0.9951 gate_s=0.0065 | val F1=0.4647 QWK=0.8178 | 保留門控 F1=0.4658 QWK=0.8176 | 239s
+step   500 | ce_init=0.0001 ce_freq=0.0001 emb=0.0224 feat=0.1112 gate=0.9557 gate_s=0.0494 | val F1=0.4535 QWK=0.8227 | 保留門控 F1=0.4653 QWK=0.7740 | 285s
+step   600 | ce_init=0.0236 ce_freq=0.0224 emb=0.0333 feat=0.0975 gate=0.8963 gate_s=0.1155 | val F1=0.4545 QWK=0.7984 | 保留門控 F1=0.4900 QWK=0.8260 | 330s
+step   700 | ce_init=0.0154 ce_freq=0.0147 emb=0.0230 feat=0.0909 gate=0.8741 gate_s=0.1426 | val F1=0.4736 QWK=0.8318 | 保留門控 F1=0.5103 QWK=0.8311 | 375s
+step   800 | ce_init=0.0001 ce_freq=0.0001 emb=0.0074 feat=0.0773 gate=0.8499 gate_s=0.1675 | val F1=0.4728 QWK=0.8266 | 保留門控 F1=0.5081 QWK=0.8287 | 420s
+step   900 | ce_init=0.0000 ce_freq=0.0000 emb=0.0050 feat=0.0687 gate=0.8289 gate_s=0.1902 | val F1=0.4841 QWK=0.8337 | 保留門控 F1=0.5014 QWK=0.8228 | 466s
+step  1000 | ce_init=0.0000 ce_freq=0.0000 emb=0.0040 feat=0.0622 gate=0.8095 gate_s=0.2136 | val F1=0.5074 QWK=0.8369 | 保留門控 F1=0.4861 QWK=0.8012 | 511s
+step  1100 | ce_init=0.0751 ce_freq=0.0786 emb=0.0136 feat=0.0616 gate=0.7936 gate_s=0.2350 | val F1=0.5048 QWK=0.8314 | 保留門控 F1=0.5500 QWK=0.8489 | 557s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1100 停止
+[final] aptos_val  Macro-F1=0.5783 QWK=0.8188 recall=[0.986, 0.375, 0.55, 0.476, 0.576]
+[final] aptos_test Macro-F1=0.5327 QWK=0.8246 recall=[1.0, 0.441, 0.424, 0.371, 0.537]
+[final] idrid      Macro-F1=0.3290 QWK=0.6891 recall=[0.969, 0.0, 0.077, 0.298, 0.688]
+[final] ddr        Macro-F1=0.2870 QWK=0.5427 recall=[0.986, 0.011, 0.03, 0.155, 0.631]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.5783 保留門控 F1=0.5783
+[infer] ckpt_skip aptos_test 略過門控 F1=0.5327 保留門控 F1=0.5311
+[infer] ckpt_skip idrid      略過門控 F1=0.3290 保留門控 F1=0.3308
+[infer] ckpt_skip ddr        略過門控 F1=0.2870 保留門控 F1=0.2876
+[infer] ckpt_gate aptos_val  略過門控 F1=0.5783 保留門控 F1=0.5783
+[infer] ckpt_gate aptos_test 略過門控 F1=0.5327 保留門控 F1=0.5311
+[infer] ckpt_gate idrid      略過門控 F1=0.3290 保留門控 F1=0.3308
+[infer] ckpt_gate ddr        略過門控 F1=0.2870 保留門控 F1=0.2876
+
+[3/6] ===== retfound_green_pt3_ssug_official_f0.1_s2026 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.6844 ce_freq=0.7258 emb=0.4618 feat=0.2557 gate=0.9995 gate_s=0.0010 | val F1=0.5122 QWK=0.7952 * | 保留門控 F1=0.5122 QWK=0.7952 * | 164s
+step   200 | ce_init=0.0532 ce_freq=0.0804 emb=0.3960 feat=0.2387 gate=0.9993 gate_s=0.0014 | val F1=0.5631 QWK=0.8559 * | 保留門控 F1=0.5631 QWK=0.8559 * | 253s
+step   300 | ce_init=0.0185 ce_freq=0.0134 emb=0.1711 feat=0.1982 gate=0.9987 gate_s=0.0023 | val F1=0.5186 QWK=0.8438 | 保留門控 F1=0.5186 QWK=0.8438 | 367s
+step   400 | ce_init=0.0009 ce_freq=0.0011 emb=0.0720 feat=0.1663 gate=0.9961 gate_s=0.0057 | val F1=0.5423 QWK=0.8486 | 保留門控 F1=0.5417 QWK=0.8491 | 480s
+step   500 | ce_init=0.0001 ce_freq=0.0001 emb=0.0288 feat=0.1295 gate=0.9660 gate_s=0.0393 | val F1=0.5498 QWK=0.8532 | 保留門控 F1=0.5150 QWK=0.8566 | 578s
+step   600 | ce_init=0.0232 ce_freq=0.0230 emb=0.0142 feat=0.0867 gate=0.8787 gate_s=0.1352 | val F1=0.5432 QWK=0.8505 | 保留門控 F1=0.5172 QWK=0.8424 | 687s
+step   700 | ce_init=0.0189 ce_freq=0.0108 emb=0.0293 feat=0.0908 gate=0.8636 gate_s=0.1557 | val F1=0.5024 QWK=0.8323 | 保留門控 F1=0.5140 QWK=0.8383 | 796s
+step   800 | ce_init=0.0056 ce_freq=0.0098 emb=0.0155 feat=0.0870 gate=0.8547 gate_s=0.1648 | val F1=0.5097 QWK=0.8412 | 保留門控 F1=0.5323 QWK=0.8414 | 896s
+step   900 | ce_init=0.0000 ce_freq=0.0000 emb=0.0069 feat=0.0791 gate=0.8421 gate_s=0.1784 | val F1=0.4921 QWK=0.8428 | 保留門控 F1=0.5477 QWK=0.8301 | 1003s
+step  1000 | ce_init=0.0000 ce_freq=0.0000 emb=0.0042 feat=0.0696 gate=0.8222 gate_s=0.1998 | val F1=0.5060 QWK=0.8454 | 保留門控 F1=0.5354 QWK=0.8258 | 1108s
+step  1100 | ce_init=0.0000 ce_freq=0.0000 emb=0.0034 feat=0.0611 gate=0.8011 gate_s=0.2229 | val F1=0.4983 QWK=0.8449 | 保留門控 F1=0.5475 QWK=0.8337 | 1207s
+step  1200 | ce_init=0.0031 ce_freq=0.0025 emb=0.0033 feat=0.0540 gate=0.7808 gate_s=0.2469 | val F1=0.5162 QWK=0.8460 | 保留門控 F1=0.4728 QWK=0.7914 | 1319s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1200 停止
+[final] aptos_val  Macro-F1=0.5631 QWK=0.8559 recall=[0.981, 0.4, 0.856, 0.19, 0.273]
+[final] aptos_test Macro-F1=0.5347 QWK=0.8499 recall=[0.989, 0.338, 0.815, 0.171, 0.278]
+[final] idrid      Macro-F1=0.3778 QWK=0.6681 recall=[0.853, 0.364, 0.75, 0.0, 0.172]
+[final] ddr        Macro-F1=0.3264 QWK=0.5142 recall=[0.969, 0.069, 0.3, 0.07, 0.179]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.5631 保留門控 F1=0.5631
+[infer] ckpt_skip aptos_test 略過門控 F1=0.5347 保留門控 F1=0.5362
+[infer] ckpt_skip idrid      略過門控 F1=0.3778 保留門控 F1=0.3778
+[infer] ckpt_skip ddr        略過門控 F1=0.3264 保留門控 F1=0.3274
+[infer] ckpt_gate aptos_val  略過門控 F1=0.5631 保留門控 F1=0.5631
+[infer] ckpt_gate aptos_test 略過門控 F1=0.5347 保留門控 F1=0.5362
+[infer] ckpt_gate idrid      略過門控 F1=0.3778 保留門控 F1=0.3778
+[infer] ckpt_gate ddr        略過門控 F1=0.3264 保留門控 F1=0.3274
+
+[4/6] ===== retfound_green_pt3_ssug_official_f1_s17 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=2383 類別分布=[1221, 230, 627, 121, 184] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.7698 ce_freq=0.7900 emb=0.3886 feat=0.2502 gate=0.9995 gate_s=0.0010 | val F1=0.5435 QWK=0.8691 * | 保留門控 F1=0.5435 QWK=0.8691 * | 172s
+step   200 | ce_init=0.4473 ce_freq=0.5247 emb=0.2661 feat=0.2473 gate=0.9995 gate_s=0.0011 | val F1=0.6552 QWK=0.8921 * | 保留門控 F1=0.6593 QWK=0.8953 * | 310s
+step   300 | ce_init=0.4019 ce_freq=0.4603 emb=0.2170 feat=0.2469 gate=0.9993 gate_s=0.0014 | val F1=0.6273 QWK=0.8851 | 保留門控 F1=0.6273 QWK=0.8851 | 493s
+step   400 | ce_init=0.3109 ce_freq=0.3635 emb=0.2326 feat=0.2475 gate=0.9991 gate_s=0.0020 | val F1=0.6924 QWK=0.9128 * | 保留門控 F1=0.6943 QWK=0.9127 * | 661s
+step   500 | ce_init=0.2467 ce_freq=0.2982 emb=0.2437 feat=0.2528 gate=0.9987 gate_s=0.0027 | val F1=0.7031 QWK=0.9026 * | 保留門控 F1=0.6995 QWK=0.9019 * | 844s
+step   600 | ce_init=0.1864 ce_freq=0.2207 emb=0.2801 feat=0.2556 gate=0.9983 gate_s=0.0036 | val F1=0.7267 QWK=0.9130 * | 保留門控 F1=0.7287 QWK=0.9138 * | 1026s
+step   700 | ce_init=0.0980 ce_freq=0.1384 emb=0.3034 feat=0.2558 gate=0.9980 gate_s=0.0042 | val F1=0.6289 QWK=0.9114 | 保留門控 F1=0.6289 QWK=0.9114 | 1268s
+step   800 | ce_init=0.0657 ce_freq=0.0932 emb=0.2878 feat=0.2553 gate=0.9976 gate_s=0.0051 | val F1=0.7041 QWK=0.9056 | 保留門控 F1=0.7082 QWK=0.9153 | 1476s
+step   900 | ce_init=0.0415 ce_freq=0.0752 emb=0.2515 feat=0.2419 gate=0.9973 gate_s=0.0057 | val F1=0.6894 QWK=0.9086 | 保留門控 F1=0.6957 QWK=0.9090 | 1675s
+step  1000 | ce_init=0.0335 ce_freq=0.0495 emb=0.2247 feat=0.2353 gate=0.9968 gate_s=0.0067 | val F1=0.7168 QWK=0.9026 | 保留門控 F1=0.7168 QWK=0.9026 | 1915s
+step  1100 | ce_init=0.0256 ce_freq=0.0443 emb=0.1972 feat=0.2291 gate=0.9961 gate_s=0.0081 | val F1=0.6654 QWK=0.8861 | 保留門控 F1=0.6646 QWK=0.8876 | 2127s
+step  1200 | ce_init=0.0211 ce_freq=0.0351 emb=0.1624 feat=0.2150 gate=0.9952 gate_s=0.0096 | val F1=0.7368 QWK=0.9165 * | 保留門控 F1=0.7395 QWK=0.9132 * | 2329s
+step  1300 | ce_init=0.0096 ce_freq=0.0146 emb=0.1220 feat=0.2016 gate=0.9941 gate_s=0.0114 | val F1=0.7084 QWK=0.9134 | 保留門控 F1=0.7065 QWK=0.9137 | 2573s
+step  1400 | ce_init=0.0057 ce_freq=0.0105 emb=0.0963 feat=0.1869 gate=0.9918 gate_s=0.0148 | val F1=0.7051 QWK=0.8949 | 保留門控 F1=0.6899 QWK=0.8956 | 2759s
+step  1500 | ce_init=0.0119 ce_freq=0.0113 emb=0.0809 feat=0.1757 gate=0.9835 gate_s=0.0255 | val F1=0.6892 QWK=0.9071 | 保留門控 F1=0.6854 QWK=0.9099 | 2956s
+step  1600 | ce_init=0.0054 ce_freq=0.0057 emb=0.0601 feat=0.1540 gate=0.9639 gate_s=0.0496 | val F1=0.7046 QWK=0.9174 | 保留門控 F1=0.7125 QWK=0.9160 | 3170s
+step  1700 | ce_init=0.0048 ce_freq=0.0052 emb=0.0448 feat=0.1369 gate=0.9467 gate_s=0.0705 | val F1=0.7113 QWK=0.8983 | 保留門控 F1=0.7117 QWK=0.9057 | 3351s
+step  1800 | ce_init=0.0049 ce_freq=0.0049 emb=0.0378 feat=0.1267 gate=0.9359 gate_s=0.0844 | val F1=0.6926 QWK=0.9106 | 保留門控 F1=0.7356 QWK=0.9161 | 3532s
+step  1900 | ce_init=0.0056 ce_freq=0.0062 emb=0.0341 feat=0.1199 gate=0.9272 gate_s=0.0953 | val F1=0.7076 QWK=0.9059 | 保留門控 F1=0.7238 QWK=0.9181 | 3751s
+step  2000 | ce_init=0.0024 ce_freq=0.0034 emb=0.0295 feat=0.1141 gate=0.9195 gate_s=0.1043 | val F1=0.7069 QWK=0.9072 | 保留門控 F1=0.7295 QWK=0.9162 | 3939s
+step  2100 | ce_init=0.0031 ce_freq=0.0032 emb=0.0261 feat=0.1092 gate=0.9124 gate_s=0.1125 | val F1=0.7232 QWK=0.9124 | 保留門控 F1=0.7378 QWK=0.9171 | 4118s
+step  2200 | ce_init=0.0041 ce_freq=0.0040 emb=0.0243 feat=0.1047 gate=0.9039 gate_s=0.1197 | val F1=0.6844 QWK=0.9058 | 保留門控 F1=0.7312 QWK=0.9229 | 4337s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 2200 停止
+[final] aptos_val  Macro-F1=0.7368 QWK=0.9165 recall=[0.977, 0.7, 0.865, 0.476, 0.545]
+[final] aptos_test Macro-F1=0.7228 QWK=0.9276 recall=[0.989, 0.662, 0.88, 0.314, 0.667]
+[final] idrid      Macro-F1=0.4899 QWK=0.7791 recall=[0.953, 0.273, 0.737, 0.25, 0.266]
+[final] ddr        Macro-F1=0.4240 QWK=0.5871 recall=[0.989, 0.079, 0.276, 0.211, 0.504]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.7368 保留門控 F1=0.7395
+[infer] ckpt_skip aptos_test 略過門控 F1=0.7228 保留門控 F1=0.7175
+[infer] ckpt_skip idrid      略過門控 F1=0.4899 保留門控 F1=0.4941
+[infer] ckpt_skip ddr        略過門控 F1=0.4240 保留門控 F1=0.4357
+[infer] ckpt_gate aptos_val  略過門控 F1=0.7368 保留門控 F1=0.7395
+[infer] ckpt_gate aptos_test 略過門控 F1=0.7228 保留門控 F1=0.7175
+[infer] ckpt_gate idrid      略過門控 F1=0.4899 保留門控 F1=0.4941
+[infer] ckpt_gate ddr        略過門控 F1=0.4240 保留門控 F1=0.4357
+
+[5/6] ===== retfound_green_pt3_ssug_official_f1_s42 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=2383 類別分布=[1221, 230, 627, 121, 184] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.7790 ce_freq=0.7890 emb=0.3908 feat=0.2429 gate=0.9995 gate_s=0.0010 | val F1=0.4417 QWK=0.8364 * | 保留門控 F1=0.4417 QWK=0.8364 * | 160s
+step   200 | ce_init=0.4782 ce_freq=0.5488 emb=0.2462 feat=0.2344 gate=0.9995 gate_s=0.0011 | val F1=0.6796 QWK=0.8830 * | 保留門控 F1=0.6816 QWK=0.8839 * | 257s
+step   300 | ce_init=0.4054 ce_freq=0.4685 emb=0.2104 feat=0.2329 gate=0.9993 gate_s=0.0014 | val F1=0.7565 QWK=0.9156 * | 保留門控 F1=0.7565 QWK=0.9156 * | 356s
+step   400 | ce_init=0.3289 ce_freq=0.3885 emb=0.1980 feat=0.2345 gate=0.9989 gate_s=0.0021 | val F1=0.6682 QWK=0.9043 | 保留門控 F1=0.6682 QWK=0.9043 | 445s
+step   500 | ce_init=0.2624 ce_freq=0.3197 emb=0.2079 feat=0.2365 gate=0.9987 gate_s=0.0027 | val F1=0.6660 QWK=0.8989 | 保留門控 F1=0.6660 QWK=0.8989 | 547s
+step   600 | ce_init=0.1986 ce_freq=0.2486 emb=0.2342 feat=0.2391 gate=0.9983 gate_s=0.0035 | val F1=0.6893 QWK=0.8937 | 保留門控 F1=0.6893 QWK=0.8937 | 698s
+step   700 | ce_init=0.1223 ce_freq=0.1700 emb=0.2533 feat=0.2409 gate=0.9979 gate_s=0.0044 | val F1=0.6560 QWK=0.8826 | 保留門控 F1=0.6519 QWK=0.8809 | 833s
+step   800 | ce_init=0.0804 ce_freq=0.1092 emb=0.2648 feat=0.2424 gate=0.9977 gate_s=0.0048 | val F1=0.7117 QWK=0.9013 | 保留門控 F1=0.7088 QWK=0.8987 | 959s
+step   900 | ce_init=0.0475 ce_freq=0.0814 emb=0.2544 feat=0.2398 gate=0.9975 gate_s=0.0052 | val F1=0.7154 QWK=0.8946 | 保留門控 F1=0.7160 QWK=0.8946 | 1087s
+step  1000 | ce_init=0.0321 ce_freq=0.0483 emb=0.2240 feat=0.2308 gate=0.9973 gate_s=0.0055 | val F1=0.6755 QWK=0.9058 | 保留門控 F1=0.6645 QWK=0.8979 | 1208s
+step  1100 | ce_init=0.0294 ce_freq=0.0389 emb=0.1766 feat=0.2153 gate=0.9969 gate_s=0.0064 | val F1=0.7206 QWK=0.9062 | 保留門控 F1=0.7294 QWK=0.9144 | 1332s
+step  1200 | ce_init=0.0162 ce_freq=0.0291 emb=0.1420 feat=0.2033 gate=0.9964 gate_s=0.0072 | val F1=0.6797 QWK=0.9123 | 保留門控 F1=0.6692 QWK=0.9112 | 1458s
+step  1300 | ce_init=0.0165 ce_freq=0.0236 emb=0.1196 feat=0.1951 gate=0.9958 gate_s=0.0081 | val F1=0.7263 QWK=0.9080 | 保留門控 F1=0.7179 QWK=0.9067 | 1582s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1300 停止
+[final] aptos_val  Macro-F1=0.7565 QWK=0.9156 recall=[0.968, 0.7, 0.892, 0.524, 0.606]
+[final] aptos_test Macro-F1=0.7287 QWK=0.9199 recall=[0.983, 0.618, 0.837, 0.486, 0.667]
+[final] idrid      Macro-F1=0.5198 QWK=0.8171 recall=[0.837, 0.455, 0.66, 0.381, 0.328]
+[final] ddr        Macro-F1=0.4587 QWK=0.6708 recall=[0.97, 0.159, 0.261, 0.366, 0.617]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.7565 保留門控 F1=0.7565
+[infer] ckpt_skip aptos_test 略過門控 F1=0.7287 保留門控 F1=0.7287
+[infer] ckpt_skip idrid      略過門控 F1=0.5198 保留門控 F1=0.5222
+[infer] ckpt_skip ddr        略過門控 F1=0.4587 保留門控 F1=0.4594
+[infer] ckpt_gate aptos_val  略過門控 F1=0.7565 保留門控 F1=0.7565
+[infer] ckpt_gate aptos_test 略過門控 F1=0.7287 保留門控 F1=0.7287
+[infer] ckpt_gate idrid      略過門控 F1=0.5198 保留門控 F1=0.5222
+[infer] ckpt_gate ddr        略過門控 F1=0.4587 保留門控 F1=0.4594
+
+[6/6] ===== retfound_green_pt3_ssug_official_f1_s2026 =====
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=2383 類別分布=[1221, 230, 627, 121, 184] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\train.py:182: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+step   100 | ce_init=0.8311 ce_freq=0.8500 emb=0.3926 feat=0.2547 gate=0.9995 gate_s=0.0010 | val F1=0.4864 QWK=0.8248 * | 保留門控 F1=0.4864 QWK=0.8248 * | 108s
+step   200 | ce_init=0.4483 ce_freq=0.5157 emb=0.2429 feat=0.2441 gate=0.9995 gate_s=0.0010 | val F1=0.6292 QWK=0.8955 * | 保留門控 F1=0.6292 QWK=0.8955 * | 156s
+step   300 | ce_init=0.4171 ce_freq=0.4870 emb=0.1994 feat=0.2431 gate=0.9994 gate_s=0.0013 | val F1=0.6549 QWK=0.8648 * | 保留門控 F1=0.6459 QWK=0.8664 * | 206s
+step   400 | ce_init=0.3370 ce_freq=0.3909 emb=0.1952 feat=0.2425 gate=0.9992 gate_s=0.0017 | val F1=0.6714 QWK=0.9041 * | 保留門控 F1=0.6714 QWK=0.9041 * | 255s
+step   500 | ce_init=0.2696 ce_freq=0.3379 emb=0.2018 feat=0.2446 gate=0.9989 gate_s=0.0022 | val F1=0.6730 QWK=0.9048 * | 保留門控 F1=0.6730 QWK=0.9048 * | 304s
+step   600 | ce_init=0.2189 ce_freq=0.2573 emb=0.2139 feat=0.2481 gate=0.9987 gate_s=0.0028 | val F1=0.6857 QWK=0.9054 * | 保留門控 F1=0.6891 QWK=0.9061 * | 355s
+step   700 | ce_init=0.1361 ce_freq=0.1599 emb=0.2368 feat=0.2480 gate=0.9983 gate_s=0.0036 | val F1=0.7157 QWK=0.8823 * | 保留門控 F1=0.7144 QWK=0.8830 * | 409s
+step   800 | ce_init=0.0998 ce_freq=0.1226 emb=0.2475 feat=0.2504 gate=0.9979 gate_s=0.0044 | val F1=0.6727 QWK=0.8839 | 保留門控 F1=0.6677 QWK=0.8833 | 477s
+step   900 | ce_init=0.0575 ce_freq=0.0890 emb=0.2353 feat=0.2435 gate=0.9974 gate_s=0.0053 | val F1=0.7218 QWK=0.8953 * | 保留門控 F1=0.7285 QWK=0.8966 * | 588s
+step  1000 | ce_init=0.0350 ce_freq=0.0420 emb=0.2120 feat=0.2321 gate=0.9966 gate_s=0.0068 | val F1=0.7321 QWK=0.9129 * | 保留門控 F1=0.7172 QWK=0.9084 | 648s
+step  1100 | ce_init=0.0229 ce_freq=0.0434 emb=0.1734 feat=0.2209 gate=0.9953 gate_s=0.0090 | val F1=0.7229 QWK=0.9008 | 保留門控 F1=0.7237 QWK=0.8989 | 708s
+step  1200 | ce_init=0.0233 ce_freq=0.0361 emb=0.1346 feat=0.2025 gate=0.9919 gate_s=0.0142 | val F1=0.7374 QWK=0.9107 * | 保留門控 F1=0.7374 QWK=0.9107 * | 768s
+step  1300 | ce_init=0.0157 ce_freq=0.0147 emb=0.1104 feat=0.1843 gate=0.9798 gate_s=0.0296 | val F1=0.6998 QWK=0.9148 | 保留門控 F1=0.6986 QWK=0.9147 | 828s
+step  1400 | ce_init=0.0110 ce_freq=0.0180 emb=0.0767 feat=0.1530 gate=0.9472 gate_s=0.0689 | val F1=0.7286 QWK=0.9036 | 保留門控 F1=0.7128 QWK=0.9038 | 889s
+step  1500 | ce_init=0.0093 ce_freq=0.0141 emb=0.0604 feat=0.1384 gate=0.9283 gate_s=0.0903 | val F1=0.7120 QWK=0.9087 | 保留門控 F1=0.7096 QWK=0.9019 | 956s
+step  1600 | ce_init=0.0065 ce_freq=0.0069 emb=0.0437 feat=0.1266 gate=0.9162 gate_s=0.1040 | val F1=0.7245 QWK=0.9094 | 保留門控 F1=0.7562 QWK=0.9140 * | 1021s
+step  1700 | ce_init=0.0053 ce_freq=0.0060 emb=0.0347 feat=0.1199 gate=0.9080 gate_s=0.1136 | val F1=0.7309 QWK=0.9094 | 保留門控 F1=0.7357 QWK=0.9123 | 1086s
+step  1800 | ce_init=0.0048 ce_freq=0.0043 emb=0.0265 feat=0.1140 gate=0.9009 gate_s=0.1207 | val F1=0.7091 QWK=0.9165 | 保留門控 F1=0.7509 QWK=0.9247 | 1155s
+step  1900 | ce_init=0.0047 ce_freq=0.0050 emb=0.0227 feat=0.1101 gate=0.8957 gate_s=0.1261 | val F1=0.7224 QWK=0.9123 | 保留門控 F1=0.7321 QWK=0.9190 | 1224s
+step  2000 | ce_init=0.0044 ce_freq=0.0049 emb=0.0210 feat=0.1077 gate=0.8923 gate_s=0.1294 | val F1=0.7383 QWK=0.9231 * | 保留門控 F1=0.7442 QWK=0.9189 | 1298s
+step  2100 | ce_init=0.0036 ce_freq=0.0034 emb=0.0181 feat=0.1055 gate=0.8892 gate_s=0.1325 | val F1=0.7424 QWK=0.9231 * | 保留門控 F1=0.7486 QWK=0.9235 | 1374s
+step  2200 | ce_init=0.0042 ce_freq=0.0045 emb=0.0162 feat=0.1031 gate=0.8863 gate_s=0.1351 | val F1=0.7330 QWK=0.9220 | 保留門控 F1=0.7415 QWK=0.9187 | 1447s
+step  2300 | ce_init=0.0030 ce_freq=0.0029 emb=0.0152 feat=0.1018 gate=0.8843 gate_s=0.1373 | val F1=0.7176 QWK=0.9183 | 保留門控 F1=0.7355 QWK=0.9228 | 1524s
+step  2400 | ce_init=0.0021 ce_freq=0.0023 emb=0.0146 feat=0.1007 gate=0.8826 gate_s=0.1390 | val F1=0.7140 QWK=0.9198 | 保留門控 F1=0.7467 QWK=0.9208 | 1600s
+step  2500 | ce_init=0.0035 ce_freq=0.0036 emb=0.0140 feat=0.0998 gate=0.8815 gate_s=0.1402 | val F1=0.7195 QWK=0.9199 | 保留門控 F1=0.7394 QWK=0.9177 | 1672s
+step  2600 | ce_init=0.0020 ce_freq=0.0020 emb=0.0135 feat=0.0990 gate=0.8804 gate_s=0.1411 | val F1=0.7180 QWK=0.9207 | 保留門控 F1=0.7473 QWK=0.9188 | 1744s
+step  2700 | ce_init=0.0019 ce_freq=0.0018 emb=0.0135 feat=0.0984 gate=0.8797 gate_s=0.1418 | val F1=0.7182 QWK=0.9187 | 保留門控 F1=0.7445 QWK=0.9180 | 1815s
+step  2800 | ce_init=0.0033 ce_freq=0.0032 emb=0.0137 feat=0.0985 gate=0.8793 gate_s=0.1421 | val F1=0.7099 QWK=0.9194 | 保留門控 F1=0.7473 QWK=0.9188 | 1886s
+step  2900 | ce_init=0.0024 ce_freq=0.0023 emb=0.0131 feat=0.0980 gate=0.8791 gate_s=0.1423 | val F1=0.7099 QWK=0.9194 | 保留門控 F1=0.7473 QWK=0.9188 | 1958s
+step  3000 | ce_init=0.0013 ce_freq=0.0013 emb=0.0135 feat=0.0981 gate=0.8790 gate_s=0.1423 | val F1=0.7099 QWK=0.9194 | 保留門控 F1=0.7473 QWK=0.9188 | 2025s
+[final] aptos_val  Macro-F1=0.7424 QWK=0.9231 recall=[0.981, 0.625, 0.874, 0.571, 0.576]
+[final] aptos_test Macro-F1=0.6989 QWK=0.9356 recall=[0.986, 0.618, 0.859, 0.286, 0.685]
+[final] idrid      Macro-F1=0.4868 QWK=0.7931 recall=[0.899, 0.273, 0.731, 0.238, 0.312]
+[final] ddr        Macro-F1=0.4447 QWK=0.6684 recall=[0.966, 0.196, 0.264, 0.38, 0.551]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.7424 保留門控 F1=0.7459
+[infer] ckpt_skip aptos_test 略過門控 F1=0.6989 保留門控 F1=0.7095
+[infer] ckpt_skip idrid      略過門控 F1=0.4868 保留門控 F1=0.4806
+[infer] ckpt_skip ddr        略過門控 F1=0.4447 保留門控 F1=0.4404
+[infer] ckpt_gate aptos_val  略過門控 F1=0.7245 保留門控 F1=0.7522
+[infer] ckpt_gate aptos_test 略過門控 F1=0.7129 保留門控 F1=0.7201
+[infer] ckpt_gate idrid      略過門控 F1=0.4596 保留門控 F1=0.4489
+[infer] ckpt_gate ddr        略過門控 F1=0.4327 保留門控 F1=0.4275

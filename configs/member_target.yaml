@@ -1,0 +1,46 @@
+# ===== 少量目標資料實驗（2026-12-16）=====
+# 先執行 python -m scripts.make_target_splits：從 IDRiD、DDR 測試集各依類別分層切出 200 張候選（50 ⊂ 100 ⊂ 200），
+#   剩下的是固定的保留測試集（idrid_hold 255 張、ddr_hold 3,557 張）。所有設定（含對照組）都在保留測試集上評估。
+# 實驗 1（pt3_*）：把 N 張候選影像連同標籤加入 APTOS 訓練集（IDRiD、DDR 分開做）。
+# 實驗 2（ssug_ext*）：同樣 N 張影像只取頻譜統計量（不用標籤），SME 把每張 APTOS 影像的頻譜平均移到
+#   「外部平均 + 0.35 × 外部 std × 隨機擾動」；頻率 0 單獨處理（dc: fundus）：眼底內平均顏色移到外部平均
+#   + 0.35 × 外部 std × 隨機擾動，黑邊維持黑色（見 results/figures/sme_external_dc_392.png）。其餘與 pt3_ssug35 相同。
+# 對照組：pt3、pt3_ssug35 在本 run_group 重跑，才有保留測試集的分數。
+# 判斷方式（開跑前寫定）：主要看「對應資料集的保留測試集」Macro-F1，與同 seed、同標註比例的對照組配對比較
+#   （實驗 1 對 pt3，實驗 2 對 pt3_ssug35；2 比例 × 3 seed = 6 對）；另一個資料集與 APTOS test 用來看是否有副作用。
+#   只回報趨勢與配對差，不用測試集挑任何設定。注意：加入的影像來自同一個測試集，保留測試集已不是「完全沒看過的領域」。
+#   完整的 idrid 測試集仍會評估（與先前結果對照用；加入 IDRiD 影像的設定在其中有一部分是訓練影像，不用來比較）；
+#   完整的 ddr 測試集不再評估，以節省時間。
+run_group: 2026-12-16_target
+
+backbones: [retfound_green]
+label_fracs: [0.1, 1.0]
+seeds: [17, 42, 2026]
+
+common:                           # 與 configs/member.yaml 相同，另外多評估保留測試集
+  data: {splits_dir: data/splits_member, augment: false, external: [idrid, idrid_hold, ddr_hold]}
+  model: {train_mode: lp}
+  train: {class_weight: none, head_lr: 3.0e-3}
+
+variants:
+  pt3: &pt3
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+  pt3_idrid50:  {<<: *pt3, data: {extra_train: [data/splits_member/idrid_add50.csv]}}
+  pt3_idrid100: {<<: *pt3, data: {extra_train: [data/splits_member/idrid_add100.csv]}}
+  pt3_idrid200: {<<: *pt3, data: {extra_train: [data/splits_member/idrid_add200.csv]}}
+  pt3_ddr50:    {<<: *pt3, data: {extra_train: [data/splits_member/ddr_add50.csv]}}
+  pt3_ddr100:   {<<: *pt3, data: {extra_train: [data/splits_member/ddr_add100.csv]}}
+  pt3_ddr200:   {<<: *pt3, data: {extra_train: [data/splits_member/ddr_add200.csv]}}
+  pt3_ssug35: &ssug
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  ssug_extidrid50:  {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/idrid_add50.csv}}
+  ssug_extidrid100: {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/idrid_add100.csv}}
+  ssug_extidrid200: {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/idrid_add200.csv}}
+  ssug_extddr50:    {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/ddr_add50.csv}}
+  ssug_extddr100:   {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/ddr_add100.csv}}
+  ssug_extddr200:   {<<: *ssug, sme: {enabled: true, band: [0.0, 0.45], mode: external, gamma: [0.35, 0.35], channel_shared: false, dc: fundus, external_csv: data/splits_member/ddr_add200.csv}}

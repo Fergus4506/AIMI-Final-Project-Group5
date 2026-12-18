@@ -1,0 +1,23 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=642 類別分布=[316, 65, 175, 34, 52] aptos_val=366 aptos_test=733 idrid=455 ddr=3757
+[model] resnet18 stages=4 可訓練參數=8.40M SME=True USCG=False HDC=True MixStyle=False
+step   100 | ce_init=1.5414 ce_freq=1.5343 emb=0.0978 feat=0.2358 | val F1=0.4211 QWK=0.6606 * | 61s
+step   200 | ce_init=1.1662 ce_freq=1.1707 emb=0.1023 feat=0.2370 | val F1=0.5111 QWK=0.7700 * | 68s
+step   300 | ce_init=0.9400 ce_freq=0.9726 emb=0.1043 feat=0.2364 | val F1=0.5300 QWK=0.7816 * | 75s
+step   400 | ce_init=0.8379 ce_freq=0.8745 emb=0.1039 feat=0.2359 | val F1=0.5120 QWK=0.7639 | 81s
+step   500 | ce_init=0.7573 ce_freq=0.7940 emb=0.1046 feat=0.2361 | val F1=0.5432 QWK=0.8159 * | 88s
+step   600 | ce_init=0.6980 ce_freq=0.7429 emb=0.1051 feat=0.2362 | val F1=0.5340 QWK=0.8254 | 95s
+step   700 | ce_init=0.6278 ce_freq=0.6654 emb=0.1053 feat=0.2363 | val F1=0.5181 QWK=0.7963 | 101s
+step   800 | ce_init=0.5921 ce_freq=0.6343 emb=0.1051 feat=0.2358 | val F1=0.4986 QWK=0.7811 | 108s
+step   900 | ce_init=0.5358 ce_freq=0.5862 emb=0.1050 feat=0.2355 | val F1=0.4970 QWK=0.7809 | 114s
+step  1000 | ce_init=0.4948 ce_freq=0.5638 emb=0.1049 feat=0.2359 | val F1=0.5087 QWK=0.7952 | 121s
+step  1100 | ce_init=0.4552 ce_freq=0.5096 emb=0.1048 feat=0.2354 | val F1=0.4847 QWK=0.7831 | 128s
+step  1200 | ce_init=0.4252 ce_freq=0.4835 emb=0.1043 feat=0.2347 | val F1=0.4968 QWK=0.7848 | 134s
+step  1300 | ce_init=0.3961 ce_freq=0.4521 emb=0.1044 feat=0.2343 | val F1=0.5013 QWK=0.8019 | 141s
+step  1400 | ce_init=0.3762 ce_freq=0.4302 emb=0.1044 feat=0.2347 | val F1=0.5132 QWK=0.7876 | 148s
+step  1500 | ce_init=0.3490 ce_freq=0.4205 emb=0.1045 feat=0.2348 | val F1=0.5192 QWK=0.7962 | 154s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1500 停止
+[final] aptos_val  Macro-F1=0.5432 QWK=0.8159 recall=[0.978, 0.838, 0.48, 0.368, 0.233]
+[final] aptos_test Macro-F1=0.5106 QWK=0.7653 recall=[0.97, 0.595, 0.44, 0.564, 0.169]
+[final] idrid      Macro-F1=0.3560 QWK=0.6791 recall=[0.798, 0.5, 0.314, 0.131, 0.266]
+[final] ddr        Macro-F1=0.2265 QWK=0.2597 recall=[0.987, 0.021, 0.041, 0.268, 0.095]

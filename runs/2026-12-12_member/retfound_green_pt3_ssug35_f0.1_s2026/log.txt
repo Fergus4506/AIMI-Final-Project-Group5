@@ -1,0 +1,29 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+step   100 | ce_init=0.6039 ce_freq=0.6087 emb=0.1051 feat=0.0515 gate=0.9995 gate_s=0.0010 | val F1=0.5719 QWK=0.8251 * | 保留門控 F1=0.5719 QWK=0.8251 * | 98s
+step   200 | ce_init=0.0293 ce_freq=0.0375 emb=0.0992 feat=0.0503 gate=0.9994 gate_s=0.0012 | val F1=0.5928 QWK=0.8421 * | 保留門控 F1=0.5871 QWK=0.8408 * | 142s
+step   300 | ce_init=0.0025 ce_freq=0.0059 emb=0.0526 feat=0.0446 gate=0.9993 gate_s=0.0014 | val F1=0.5918 QWK=0.8560 | 保留門控 F1=0.5952 QWK=0.8558 * | 187s
+step   400 | ce_init=0.0001 ce_freq=0.0001 emb=0.0293 feat=0.0388 gate=0.9989 gate_s=0.0020 | val F1=0.5915 QWK=0.8702 | 保留門控 F1=0.5807 QWK=0.8699 | 231s
+step   500 | ce_init=0.0001 ce_freq=0.0001 emb=0.0203 feat=0.0351 gate=0.9948 gate_s=0.0071 | val F1=0.5815 QWK=0.8651 | 保留門控 F1=0.5905 QWK=0.8664 | 275s
+step   600 | ce_init=0.0001 ce_freq=0.0001 emb=0.0129 feat=0.0276 gate=0.9524 gate_s=0.0576 | val F1=0.5623 QWK=0.8675 | 保留門控 F1=0.5661 QWK=0.8733 | 319s
+step   700 | ce_init=0.0000 ce_freq=0.0000 emb=0.0074 feat=0.0192 gate=0.8807 gate_s=0.1402 | val F1=0.5689 QWK=0.8698 | 保留門控 F1=0.5658 QWK=0.8642 | 363s
+step   800 | ce_init=0.0662 ce_freq=0.0792 emb=0.0127 feat=0.0188 gate=0.8606 gate_s=0.1783 | val F1=0.4804 QWK=0.8568 | 保留門控 F1=0.4838 QWK=0.8612 | 408s
+step   900 | ce_init=0.0070 ce_freq=0.0104 emb=0.0104 feat=0.0214 gate=0.8769 gate_s=0.1667 | val F1=0.5372 QWK=0.8477 | 保留門控 F1=0.5384 QWK=0.8461 | 452s
+step  1000 | ce_init=0.0000 ce_freq=0.0000 emb=0.0060 feat=0.0179 gate=0.8521 gate_s=0.1737 | val F1=0.5473 QWK=0.8528 | 保留門控 F1=0.5349 QWK=0.8588 | 496s
+step  1100 | ce_init=0.0000 ce_freq=0.0000 emb=0.0045 feat=0.0165 gate=0.8425 gate_s=0.1806 | val F1=0.5652 QWK=0.8546 | 保留門控 F1=0.5366 QWK=0.8556 | 541s
+step  1200 | ce_init=0.0000 ce_freq=0.0000 emb=0.0037 feat=0.0155 gate=0.8364 gate_s=0.1868 | val F1=0.5680 QWK=0.8580 | 保留門控 F1=0.5345 QWK=0.8547 | 585s
+step  1300 | ce_init=0.0000 ce_freq=0.0000 emb=0.0031 feat=0.0149 gate=0.8311 gate_s=0.1924 | val F1=0.5646 QWK=0.8600 | 保留門控 F1=0.5373 QWK=0.8517 | 629s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1300 停止
+[final] aptos_val  Macro-F1=0.5928 QWK=0.8421 recall=[0.991, 0.475, 0.685, 0.476, 0.303]
+[final] aptos_test Macro-F1=0.5759 QWK=0.8382 recall=[0.994, 0.632, 0.582, 0.257, 0.444]
+[final] idrid      Macro-F1=0.3851 QWK=0.6954 recall=[0.899, 0.318, 0.506, 0.107, 0.234]
+[final] ddr        Macro-F1=0.3022 QWK=0.5275 recall=[0.979, 0.042, 0.122, 0.31, 0.23]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.5928 保留門控 F1=0.5883
+[infer] ckpt_skip aptos_test 略過門控 F1=0.5759 保留門控 F1=0.5819
+[infer] ckpt_skip idrid      略過門控 F1=0.3851 保留門控 F1=0.3921
+[infer] ckpt_skip ddr        略過門控 F1=0.3022 保留門控 F1=0.3006
+[infer] ckpt_gate aptos_val  略過門控 F1=0.5918 保留門控 F1=0.5945
+[infer] ckpt_gate aptos_test 略過門控 F1=0.5772 保留門控 F1=0.5811
+[infer] ckpt_gate idrid      略過門控 F1=0.3633 保留門控 F1=0.3624
+[infer] ckpt_gate ddr        略過門控 F1=0.3352 保留門控 F1=0.3361
