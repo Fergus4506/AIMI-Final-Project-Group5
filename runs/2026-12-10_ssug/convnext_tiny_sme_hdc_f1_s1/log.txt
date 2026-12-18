@@ -1,0 +1,25 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=2563 類別分布=[1264, 259, 699, 135, 206] aptos_val=366 aptos_test=733 idrid=455 ddr=3757
+[model] convnext_tiny stages=4 可訓練參數=15.48M SME=True USCG=False HDC=True MixStyle=False
+step   100 | ce_init=1.4007 ce_freq=1.4155 emb=0.1751 feat=1.3683 | val F1=0.4926 QWK=0.8293 * | 61s
+step   200 | ce_init=0.9737 ce_freq=0.9977 emb=0.1903 feat=1.3521 | val F1=0.5006 QWK=0.8280 * | 68s
+step   300 | ce_init=0.8338 ce_freq=0.8876 emb=0.1880 feat=1.3180 | val F1=0.5644 QWK=0.8308 * | 75s
+step   400 | ce_init=0.7924 ce_freq=0.8526 emb=0.1858 feat=1.3003 | val F1=0.5560 QWK=0.8180 | 82s
+step   500 | ce_init=0.7339 ce_freq=0.7855 emb=0.1848 feat=1.2787 | val F1=0.5518 QWK=0.8346 | 89s
+step   600 | ce_init=0.7141 ce_freq=0.7783 emb=0.1834 feat=1.2569 | val F1=0.5400 QWK=0.8261 | 96s
+step   700 | ce_init=0.6750 ce_freq=0.7250 emb=0.1854 feat=1.2593 | val F1=0.6381 QWK=0.8803 * | 103s
+step   800 | ce_init=0.6181 ce_freq=0.6703 emb=0.1889 feat=1.2600 | val F1=0.5414 QWK=0.8302 | 111s
+step   900 | ce_init=0.5980 ce_freq=0.6629 emb=0.1872 feat=1.2367 | val F1=0.5297 QWK=0.8121 | 118s
+step  1000 | ce_init=0.5774 ce_freq=0.6442 emb=0.1911 feat=1.2442 | val F1=0.6170 QWK=0.8564 | 125s
+step  1100 | ce_init=0.5487 ce_freq=0.6026 emb=0.1921 feat=1.2415 | val F1=0.5920 QWK=0.8599 | 132s
+step  1200 | ce_init=0.4912 ce_freq=0.5470 emb=0.1919 feat=1.2414 | val F1=0.5510 QWK=0.8265 | 139s
+step  1300 | ce_init=0.4744 ce_freq=0.5259 emb=0.1938 feat=1.2352 | val F1=0.6338 QWK=0.8809 | 147s
+step  1400 | ce_init=0.4574 ce_freq=0.5213 emb=0.1930 feat=1.2230 | val F1=0.5963 QWK=0.8528 | 154s
+step  1500 | ce_init=0.3832 ce_freq=0.4495 emb=0.1934 feat=1.2309 | val F1=0.6067 QWK=0.8759 | 161s
+step  1600 | ce_init=0.4073 ce_freq=0.4786 emb=0.1961 feat=1.2171 | val F1=0.5872 QWK=0.8423 | 168s
+step  1700 | ce_init=0.3628 ce_freq=0.4204 emb=0.1972 feat=1.2201 | val F1=0.6087 QWK=0.8586 | 176s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1700 停止
+[final] aptos_val  Macro-F1=0.6381 QWK=0.8803 recall=[0.956, 0.757, 0.69, 0.684, 0.267]
+[final] aptos_test Macro-F1=0.6509 QWK=0.8848 recall=[0.967, 0.622, 0.745, 0.615, 0.373]
+[final] idrid      Macro-F1=0.4199 QWK=0.7671 recall=[0.55, 0.682, 0.596, 0.405, 0.125]
+[final] ddr        Macro-F1=0.3812 QWK=0.5233 recall=[0.972, 0.079, 0.182, 0.31, 0.391]

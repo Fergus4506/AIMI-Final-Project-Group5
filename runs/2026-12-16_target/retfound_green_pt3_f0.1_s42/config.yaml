@@ -1,0 +1,113 @@
+seed: 42
+output_root: runs
+data:
+  splits_dir: data/splits_member
+  img_size: 392
+  num_classes: 5
+  augment: false
+  rotate_deg: 180
+  rotate_interp: nearest
+  num_workers: 6
+  label_frac: 0.1
+  external:
+  - idrid
+  - idrid_hold
+  - ddr_hold
+model:
+  backbone: retfound_green
+  train_mode: partial
+  unfreeze_last: 1
+  grad_checkpoint: 0
+  dropout: 0.0
+backbones:
+  resnet18:
+    timm_name: resnet18.a1_in1k
+    pretrained: true
+    checkpoint: null
+    img_size: 224
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+  convnext_tiny:
+    timm_name: convnext_tiny.fb_in1k
+    pretrained: true
+    checkpoint: null
+    img_size: 224
+    mean:
+    - 0.485
+    - 0.456
+    - 0.406
+    std:
+    - 0.229
+    - 0.224
+    - 0.225
+  retfound_green:
+    timm_name: vit_small_patch14_reg4_dinov2
+    pretrained: false
+    checkpoint: weights/retfoundgreen_statedict.pth
+    img_size: 392
+    global_pool: avg
+    mean:
+    - 0.5
+    - 0.5
+    - 0.5
+    std:
+    - 0.5
+    - 0.5
+    - 0.5
+sme:
+  enabled: false
+  n_bins: 64
+  band:
+  - 0.25
+  - 0.45
+  momentum: 0.99
+  gamma:
+  - 1.0
+  - 1.0
+  smooth: 5
+  mode: replace
+  channel_shared: false
+uscg:
+  enabled: false
+  reduction: 4
+  min_hidden: 16
+  init_strength: 0.001
+  lr: 0.01
+  infer: skip
+hdc:
+  enabled: false
+  lambda: 0.1
+  lambda_logit: 0.0
+mixstyle:
+  enabled: false
+  p: 0.5
+  alpha: 0.1
+  after_stages:
+  - 0
+  - 1
+train:
+  batch_size: 32
+  max_steps: 3000
+  patience_steps: 1000
+  eval_every: 100
+  warmup_steps: 100
+  lr: 0.0001
+  layer_decay: 1.0
+  head_lr: 0.001
+  dual_ce: sum
+  weight_decay: 0.05
+  loss: ce
+  emd_lambda: 1.0
+  class_weight: none
+  label_smoothing: 0.0
+  amp: true
+  grad_clip: 1.0
+  keep_checkpoints: false
+variant: pt3
+exp_id: retfound_green_pt3_f0.1_s42

@@ -1,0 +1,67 @@
+# ===== 方案 B 消融實驗網格 =====
+# run_all.py 會跑 backbones × label_fracs × seeds × variants 的所有組合
+run_group: 2026-12-10_ssug    # 結果存到 runs/<run_group>/<exp_id>/
+
+backbones: [resnet18, convnext_tiny, retfound_green]
+label_fracs: [0.05, 0.10, 0.25, 1.0]
+seeds: [0, 1, 2]
+
+# 每個 variant 只寫要覆寫 base.yaml 的欄位；一次只多加一個模組（對照論文 Table 3）
+variants:
+  baseline: {}
+  mixstyle:
+    mixstyle: {enabled: true}
+  sme:
+    sme: {enabled: true}
+  sme_uscg:
+    sme: {enabled: true}
+    uscg: {enabled: true}
+  sme_hdc:
+    sme: {enabled: true}
+    hdc: {enabled: true}
+  ssug:
+    sme: {enabled: true}
+    uscg: {enabled: true}
+    hdc: {enabled: true}
+  # --- 選做：針對 DR 的修改 ---
+  # ssug_lowband:                 # 只擾動低頻。⚠ 真實影像測試（results/figures/sme_check_*.png）顯示
+  #                               #   會產生類似出血的深色斑塊，不建議用；論文頻帶反而保留病灶
+  #   sme: {enabled: true, band: [0.02, 0.15]}
+  #   uscg: {enabled: true}
+  #   hdc: {enabled: true}
+  # ssug_logit:                   # 加 logits 一致性
+  #   sme: {enabled: true}
+  #   uscg: {enabled: true}
+  #   hdc: {enabled: true, lambda_logit: 0.1}
+
+# 額外 ablation：不在預設網格內，只有用 --variants 明確指定時才會跑
+extra_variants:
+  sme_hdc_l1:                     # HDC λ=0.1 時只佔總 loss 1–3%，幾乎無作用，改 λ=1 重測
+    sme: {enabled: true}
+    hdc: {enabled: true, lambda: 1.0}
+  ssug_l1:
+    sme: {enabled: true}
+    uscg: {enabled: true}
+    hdc: {enabled: true, lambda: 1.0}
+  baseline_lr2e5:                 # ConvNeXt 少標註時第 100–300 步就過擬合，降低 backbone lr 測試（head/門控 lr 不變）
+    train: {lr: 2.0e-5}
+  ssug_lr2e5:
+    sme: {enabled: true}
+    uscg: {enabled: true}
+    hdc: {enabled: true}
+    train: {lr: 2.0e-5}
+  sme_cemean:                     # 兩分支 CE 改成平均（論文是相加，梯度約為 baseline 2 倍，少標註時更早過擬合）
+    sme: {enabled: true}
+    train: {dual_ce: mean}
+  ssug_cemean:
+    sme: {enabled: true}
+    uscg: {enabled: true}
+    hdc: {enabled: true}
+    train: {dual_ce: mean}
+  # 注意：sme_lf、ssug_lf 已完成的 6 組是在修正 sme.py 邊界 z 之前訓練，最低頻實際約 0.74σ；現在重跑結果會不同
+  sme_lf:                         # 論文頻帶幾乎不改變影像；改擾動低～中頻的色調與亮度（三通道分別、以每張圖自己為中心）
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.5, 0.5], channel_shared: false}
+  ssug_lf:
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.5, 0.5], channel_shared: false}
+    uscg: {enabled: true}
+    hdc: {enabled: true}

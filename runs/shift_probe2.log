@@ -1,0 +1,76 @@
+6 個 run
+==> runs/2026-12-17_shift\retfound_green_pt3_f0.1_s17
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\shift_probe2.py:58: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  return float(lt.exp())
+  F idrid n=10 bias 0.416 head 0.462
+  F idrid n=20 bias 0.448 head 0.471
+  F idrid n=50 bias 0.457 head 0.469
+  F idrid n=100 bias 0.461 head 0.501
+  F idrid n=200 bias 0.454 head 0.528
+  F ddr n=10 bias 0.390 head 0.407
+  F ddr n=20 bias 0.409 head 0.426
+  F ddr n=50 bias 0.407 head 0.423
+  F ddr n=100 bias 0.420 head 0.435
+  F ddr n=200 bias 0.419 head 0.451
+==> runs/2026-12-17_shift\retfound_green_pt3_f0.1_s2026
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+  F idrid n=10 bias 0.359 head 0.393
+  F idrid n=20 bias 0.396 head 0.413
+  F idrid n=50 bias 0.417 head 0.413
+  F idrid n=100 bias 0.407 head 0.448
+  F idrid n=200 bias 0.435 head 0.498
+  F ddr n=10 bias 0.336 head 0.346
+  F ddr n=20 bias 0.351 head 0.374
+  F ddr n=50 bias 0.348 head 0.387
+  F ddr n=100 bias 0.352 head 0.390
+  F ddr n=200 bias 0.353 head 0.431
+==> runs/2026-12-17_shift\retfound_green_pt3_f0.1_s42
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+  F idrid n=10 bias 0.363 head 0.401
+  F idrid n=20 bias 0.405 head 0.424
+  F idrid n=50 bias 0.391 head 0.396
+  F idrid n=100 bias 0.409 head 0.451
+  F idrid n=200 bias 0.404 head 0.489
+  F ddr n=10 bias 0.335 head 0.371
+  F ddr n=20 bias 0.356 head 0.388
+  F ddr n=50 bias 0.362 head 0.399
+  F ddr n=100 bias 0.373 head 0.415
+  F ddr n=200 bias 0.370 head 0.422
+==> runs/2026-12-17_shift\retfound_green_pt3_f1_s17
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+  F idrid n=10 bias 0.455 head 0.446
+  F idrid n=20 bias 0.470 head 0.449
+  F idrid n=50 bias 0.458 head 0.450
+  F idrid n=100 bias 0.474 head 0.469
+  F idrid n=200 bias 0.477 head 0.488
+  F ddr n=10 bias 0.411 head 0.430
+  F ddr n=20 bias 0.433 head 0.434
+  F ddr n=50 bias 0.440 head 0.440
+  F ddr n=100 bias 0.447 head 0.451
+  F ddr n=200 bias 0.452 head 0.479
+==> runs/2026-12-17_shift\retfound_green_pt3_f1_s2026
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+  F idrid n=10 bias 0.467 head 0.510
+  F idrid n=20 bias 0.487 head 0.514
+  F idrid n=50 bias 0.510 head 0.497
+  F idrid n=100 bias 0.513 head 0.521
+  F idrid n=200 bias 0.516 head 0.547
+  F ddr n=10 bias 0.455 head 0.454
+  F ddr n=20 bias 0.455 head 0.456
+  F ddr n=50 bias 0.472 head 0.471
+  F ddr n=100 bias 0.488 head 0.486
+  F ddr n=200 bias 0.488 head 0.485
+==> runs/2026-12-17_shift\retfound_green_pt3_f1_s42
+[checkpoint] weights/retfoundgreen_statedict.pth：missing=0 unexpected=0
+  F idrid n=10 bias 0.449 head 0.475
+  F idrid n=20 bias 0.474 head 0.486
+  F idrid n=50 bias 0.489 head 0.487
+  F idrid n=100 bias 0.484 head 0.485
+  F idrid n=200 bias 0.485 head 0.499
+  F ddr n=10 bias 0.376 head 0.439
+  F ddr n=20 bias 0.414 head 0.442
+  F ddr n=50 bias 0.453 head 0.448
+  F ddr n=100 bias 0.458 head 0.469
+  F ddr n=200 bias 0.455 head 0.484
