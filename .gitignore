@@ -12,3 +12,5 @@ __pycache__/
 /B. Disease Grading.zip
 /models/
 /data/archives/
+Watch_Stage71_Shutdown.bat
+scripts/stage71_watch_shutdown.ps1
