@@ -1,0 +1,49 @@
+# ===== 第 2 階段 CLIP：RET-CLIP 當 backbone（2026-12-19），不使用 SSUG =====
+# 第 1 階段（src/clip_probe.py）：凍結特徵 + L-BFGS 線性分類頭，RET-CLIP 比 RETFound-Green 高約 0.08，新 seed 驗證 5/5。
+# 這裡改用一般訓練流程（AdamW、3000 步、early stopping），其餘沿用組員協定（去重切分、無增強、無類別加權）。
+# python -m src.run_all --grid configs/member_retclip.yaml
+#
+# 對照組：rc_lp（凍結 + 隨機初始化線性分類頭）、RETFound-Green 的 lp / pt3（2026-12-12_member，同切分、同測試集）
+# 比較的兩件事：
+#   1. 分類頭用 zero-shot 文字分類器當初始值（text）vs 隨機初始化
+#   2. 解凍最後 3 個 block + ln_post（pt3）vs 全凍結（lp）
+# 事先決定：只看 APTOS val Macro-F1（10% / 100% × 3 seed 平均）；差距不到 0.01 視為沒有差別；
+#   text 分類頭的學習率（1e-3 / 1e-4）也用這個規則在 lp 上挑，pt3_text 沿用挑出來的值；測試集只用來回報。
+run_group: 2026-12-19_retclip
+
+backbones: [retclip]
+label_fracs: [0.1, 1.0]
+seeds: [17, 42, 2026]
+
+common:
+  backbones:
+    retclip:
+      timm_name: retclip            # src/retclip_backbone.py；程式在 third_party/RET-CLIP
+      pretrained: false
+      checkpoint: weights/retclip/ret-clip.pt
+      img_size: 224                 # 位置編碼固定 14×14
+      mean: [0.48145466, 0.4578275, 0.40821073]
+      std: [0.26862954, 0.26130258, 0.27577711]
+  data: {splits_dir: data/splits_member, augment: false}
+  model: {train_mode: lp}
+  train: {class_weight: none, head_lr: 3.0e-3}   # 與組員 lp 相同
+
+variants:
+  rc_lp: {}                                       # 768 維 CLS 特徵 + 隨機初始化線性分類頭
+  rc_lp_text:                                     # zero-shot 文字分類器當初始值，P / M / T / bias 都可訓練
+    model: {head_init: text}
+    train: {head_lr: 1.0e-3}
+  rc_lp_text_lr4:
+    model: {head_init: text}
+    train: {head_lr: 1.0e-4}
+  rc_pt3:                                         # 與 RETFound-Green pt3 相同：最後 3 個 block + ln_post，backbone lr 1e-4
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+
+extra_variants:
+  rc_pt3_text:                                    # head_lr 依 rc_lp_text / rc_lp_text_lr4 的 val 結果決定（見 observations）
+    model: {train_mode: partial, unfreeze_last: 1, head_init: text}
+    train: {head_lr: 1.0e-3}
+  rc_pt3_text_lr4:
+    model: {train_mode: partial, unfreeze_last: 1, head_init: text}
+    train: {head_lr: 1.0e-4}

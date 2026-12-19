@@ -8,3 +8,6 @@ data/cache_member/
 data/features_member/
 __pycache__/
 *.pyc
+# CLIP 實驗：特徵快取與第三方程式（RET-CLIP repo 沒有 LICENSE，不轉散布）
+data/features_clip/
+third_party/

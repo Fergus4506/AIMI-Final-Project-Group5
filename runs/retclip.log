@@ -1,0 +1,36 @@
+Loading vision model config from C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\third_party\RET-CLIP\RET_CLIP\clip\model_configs\ViT-B-16.json
+Loading text model config from C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\third_party\RET-CLIP\RET_CLIP\clip\model_configs\RoBERTa-wwm-ext-base-chinese.json
+Model info {'embed_dim': 512, 'image_resolution': 224, 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'vocab_size': 21128, 'text_attention_probs_dropout_prob': 0.1, 'text_hidden_act': 'gelu', 'text_hidden_dropout_prob': 0.1, 'text_hidden_size': 768, 'text_initializer_range': 0.02, 'text_intermediate_size': 3072, 'text_max_position_embeddings': 512, 'text_num_attention_heads': 12, 'text_num_hidden_layers': 12, 'text_type_vocab_size': 2}
+transformer int finished
+vit int finished
+retclip aptos_train_f1_s42: 2383 張完成
+retclip aptos_val: 421 張完成
+retclip aptos_test: 700 張完成
+retclip idrid_test: 455 張完成
+retclip ddr_test: 3757 張完成
+Loading vision model config from C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\third_party\RET-CLIP\RET_CLIP\clip\model_configs\ViT-B-16.json
+Loading text model config from C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\third_party\RET-CLIP\RET_CLIP\clip\model_configs\RoBERTa-wwm-ext-base-chinese.json
+Model info {'embed_dim': 512, 'image_resolution': 224, 'vision_layers': 12, 'vision_width': 768, 'vision_patch_size': 16, 'vocab_size': 21128, 'text_attention_probs_dropout_prob': 0.1, 'text_hidden_act': 'gelu', 'text_hidden_dropout_prob': 0.1, 'text_hidden_size': 768, 'text_initializer_range': 0.02, 'text_intermediate_size': 3072, 'text_max_position_embeddings': 512, 'text_num_attention_heads': 12, 'text_num_hidden_layers': 12, 'text_type_vocab_size': 2}
+transformer int finished
+vit int finished
+retclip: aptos_val F1 0.213 acc 0.214 aptos_test F1 0.218 acc 0.191 idrid F1 0.404 acc 0.457 ddr F1 0.430 acc 0.445
+  預測分布（APTOS test）: [52, 308, 100, 226, 14]
+clip_b16: val pre 0.540 / proj 0.535 → 選 pre
+clip_l14: val pre 0.596 / proj 0.586 → 選 pre
+flair: val pre 0.741 / proj 0.763 → 選 proj
+  retclip:pre                    5%: aptos_val 0.576 aptos_test 0.608 idrid 0.410 ddr 0.435
+  retclip:pre                   10%: aptos_val 0.601 aptos_test 0.598 idrid 0.431 ddr 0.422
+  retclip:pre                   20%: aptos_val 0.671 aptos_test 0.663 idrid 0.446 ddr 0.457
+  retclip:pre                   40%: aptos_val 0.689 aptos_test 0.692 idrid 0.491 ddr 0.458
+  retclip:pre                  100%: aptos_val 0.719 aptos_test 0.723 idrid 0.488 ddr 0.464
+  retclip:proj                   5%: aptos_val 0.586 aptos_test 0.607 idrid 0.416 ddr 0.433
+  retclip:proj                  10%: aptos_val 0.603 aptos_test 0.593 idrid 0.440 ddr 0.425
+  retclip:proj                  20%: aptos_val 0.672 aptos_test 0.649 idrid 0.447 ddr 0.436
+  retclip:proj                  40%: aptos_val 0.700 aptos_test 0.676 idrid 0.486 ddr 0.453
+  retclip:proj                 100%: aptos_val 0.747 aptos_test 0.704 idrid 0.491 ddr 0.464
+retclip: val pre 0.660 / proj 0.675 → 選 proj
+  retfound+retclip:proj          5%: aptos_val 0.566 aptos_test 0.583 idrid 0.398 ddr 0.414
+  retfound+retclip:proj         10%: aptos_val 0.599 aptos_test 0.610 idrid 0.407 ddr 0.384
+  retfound+retclip:proj         20%: aptos_val 0.670 aptos_test 0.647 idrid 0.434 ddr 0.423
+  retfound+retclip:proj         40%: aptos_val 0.696 aptos_test 0.677 idrid 0.488 ddr 0.441
+  retfound+retclip:proj        100%: aptos_val 0.726 aptos_test 0.726 idrid 0.510 ddr 0.444

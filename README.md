@@ -12,6 +12,15 @@ APTOS 訓練，IDRiD / DDR 外部測試；backbone 以 RETFound-Green 為主。�
 | 只用目標影像的頻譜統計（不用標籤）？ | 沒有效果：平均 +0.000 |
 | 換資料集為什麼掉分？ | 不是影像風格。IDRiD 主要是分級門檻位置不同；DDR 是資料本身較難分。不用標籤的校正（EM / BBSE）都無效；至少 20 張、最好 50 張以上目標標籤再加入微調 |
 
+## CLIP 實驗（2026-12-19，不使用 SSUG）
+完整報告見 **`reports/clip_report.md`**。
+| 問題 | 結論 |
+|---|---|
+| 把 RETFound-Green 換成 CLIP 特徵有沒有幫助？ | 眼底專用的 RET-CLIP 有，新 seed 5/5 全贏（10% 標註 IDRiD 0.346 → 0.440、DDR 0.308 → 0.425）；一般 CLIP 比較差；FLAIR 有資料洩漏不列入 |
+| CLIP 的文字端（zero-shot、文字初始化分類頭）？ | 沒有確認到額外貢獻 |
+| 解凍 RET-CLIP 最後 3 個 block？ | 新 seed 上只高 0.009，未達 0.01，視為沒有差別 |
+| 注意 | RET-CLIP 預訓練資料與 DDR 都來自中國醫院，DDR 結果要保守解讀；RET-CLIP 程式與權重不在 repo 內（原 repo 無 LICENSE），下載方式見報告 |
+
 ## 檔案導覽
 | 位置 | 內容 |
 |---|---|

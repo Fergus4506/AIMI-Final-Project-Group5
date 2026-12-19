@@ -19,6 +19,16 @@ class StagedBackbone(nn.Module):
     def __init__(self, timm_name: str, pretrained: bool, checkpoint: str = None, img_size: int = 224,
                  global_pool: str = None):
         super().__init__()
+        self.clip = None
+        if timm_name == "retclip":   # RET-CLIP 的 ViT-B/16（src/retclip_backbone.py）
+            from .retclip_backbone import RetClipVisual, load_retclip
+            clip = load_retclip(checkpoint)
+            self.m = RetClipVisual(clip)
+            self.clip = [clip]       # 包在 list 裡：不註冊成子模組，建好分類頭後就丟掉
+            self.family = "clipvit"
+            self.stages = self.m.blocks
+            self.num_features = self.m.num_features
+            return
         kwargs = {"num_classes": 0}
         if "vit" in timm_name:
             kwargs["img_size"] = img_size
@@ -57,6 +67,8 @@ class StagedBackbone(nn.Module):
 
     def stem(self, x):
         m = self.m
+        if self.family == "clipvit":
+            return m.stem(x)
         if self.family == "resnet":
             return m.maxpool(m.act1(m.bn1(m.conv1(x))))
         if self.family == "convnext":
@@ -67,6 +79,8 @@ class StagedBackbone(nn.Module):
         return m.norm_pre(x)
 
     def pool(self, x):
+        if self.family == "clipvit":
+            return self.m.pool(x)
         if self.family == "vit":
             x = self.m.norm(x)
         return self.m.forward_head(x, pre_logits=True)
@@ -105,7 +119,13 @@ class SSUGClassifier(nn.Module):
         self.grad_checkpoint = mcfg.get("grad_checkpoint", 0)
         self.dropout = nn.Dropout(mcfg.get("dropout", 0.0))
         self.corn = cfg["train"].get("loss", "ce") == "corn"          # CORN：K−1 個二元輸出
-        self.head = nn.Linear(self.backbone.num_features, cfg["data"]["num_classes"] - int(self.corn))
+        if mcfg.get("head_init", "random") == "text":   # zero-shot 分類器當初始值（只支援 RET-CLIP）
+            assert self.backbone.family == "clipvit" and not self.corn
+            from .retclip_backbone import TextHead
+            self.head = TextHead(self.backbone.clip[0])
+        else:
+            self.head = nn.Linear(self.backbone.num_features, cfg["data"]["num_classes"] - int(self.corn))
+        self.backbone.clip = None
         self.setup_freezing(mcfg["train_mode"], mcfg.get("unfreeze_last", 1), mcfg.get("unfreeze_blocks"))
 
     # ---------- 凍結設定 ----------
@@ -123,13 +143,16 @@ class SSUGClassifier(nn.Module):
         self.frozen_modules = [] if mode == "full" else [bb]
         if mode == "partial":
             n = len(bb.stages)
-            k = unfreeze_last if bb.family != "vit" else max(unfreeze_last, 1) * max(n // 4, 1)
+            vitlike = bb.family in ("vit", "clipvit")
+            k = unfreeze_last if not vitlike else max(unfreeze_last, 1) * max(n // 4, 1)
             if unfreeze_blocks is not None:
-                assert bb.family == "vit" and 1 <= unfreeze_blocks <= n
+                assert vitlike and 1 <= unfreeze_blocks <= n
                 k = unfreeze_blocks
             trainable = list(bb.stages[n - k:])
             if bb.family == "vit":
                 trainable.append(bb.m.norm)
+            elif bb.family == "clipvit":
+                trainable.append(bb.m.ln_post)
             elif bb.family == "convnext":
                 trainable.append(bb.m.head)  # 含最後的 LayerNorm
             for mod in trainable:
@@ -148,7 +171,7 @@ class SSUGClassifier(nn.Module):
                     mod.eval()
                 m = self.backbone.m
                 for name in ("conv1", "bn1", "stem", "patch_embed", "norm_pre"):
-                    if hasattr(m, name):
+                    if isinstance(getattr(m, name, None), nn.Module):   # RET-CLIP 的 stem 是方法，不是模組
                         getattr(m, name).eval()
         return self
 
@@ -171,7 +194,8 @@ class SSUGClassifier(nn.Module):
         if others and layer_decay < 1:
             bb, n = self.backbone, len(self.backbone.stages)
             depth = {id(p): n - 1 - i for i, st in enumerate(bb.stages) for p in st.parameters()}
-            tail = bb.m.norm if bb.family == "vit" else bb.m.head if bb.family == "convnext" else None
+            tail = {"vit": getattr(bb.m, "norm", None), "clipvit": getattr(bb.m, "ln_post", None),
+                    "convnext": getattr(bb.m, "head", None)}.get(bb.family)
             if tail is not None:
                 depth.update({id(p): 0 for p in tail.parameters()})
             by_depth = {}

@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\anaconda\envs\ssug\Lib\site-packages\open_clip\factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+clip_b16 aptos_train_f1_s42: 2383 張完成
+clip_b16 aptos_val: 421 張完成
+clip_b16 aptos_test: 700 張完成
+clip_b16 idrid_test: 455 張完成
+clip_b16 ddr_test: 3757 張完成
+clip_l14 aptos_train_f1_s42: 2383 張完成
+clip_l14 aptos_val: 421 張完成
+clip_l14 aptos_test: 700 張完成
+clip_l14 idrid_test: 455 張完成
+clip_l14 ddr_test: 3757 張完成
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 38773.01it/s]
+flair aptos_train_f1_s42: 2383 張完成
+flair aptos_val: 421 張完成
+flair aptos_test: 700 張完成
+flair idrid_test: 455 張完成
+flair ddr_test: 3757 張完成

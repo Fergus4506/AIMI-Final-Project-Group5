@@ -1,0 +1,6 @@
+{
+ "clip_b16": "pre",
+ "clip_l14": "pre",
+ "flair": "proj",
+ "retclip": "proj"
+}
