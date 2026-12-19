@@ -1,0 +1,19 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[model] retclip stages=12 可訓練參數=21.27M SME=False USCG=False HDC=False MixStyle=False
+step   100 | ce=0.2443 | val F1=0.6338 QWK=0.8685 * | 71s
+step   200 | ce=0.0001 | val F1=0.6081 QWK=0.8616 | 84s
+step   300 | ce=0.0000 | val F1=0.6123 QWK=0.8598 | 96s
+step   400 | ce=0.0000 | val F1=0.6123 QWK=0.8598 | 110s
+step   500 | ce=0.0000 | val F1=0.6157 QWK=0.8603 | 122s
+step   600 | ce=0.0000 | val F1=0.6157 QWK=0.8603 | 135s
+step   700 | ce=0.0000 | val F1=0.6157 QWK=0.8603 | 148s
+step   800 | ce=0.0000 | val F1=0.6157 QWK=0.8603 | 161s
+step   900 | ce=0.0000 | val F1=0.6166 QWK=0.8644 | 174s
+step  1000 | ce=0.0000 | val F1=0.6166 QWK=0.8644 | 187s
+step  1100 | ce=0.0000 | val F1=0.6202 QWK=0.8648 | 200s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1100 停止
+[final] aptos_val  Macro-F1=0.6338 QWK=0.8685 recall=[0.977, 0.575, 0.802, 0.429, 0.303]
+[final] aptos_test Macro-F1=0.6771 QWK=0.9070 recall=[0.994, 0.456, 0.853, 0.4, 0.556]
+[final] idrid      Macro-F1=0.4463 QWK=0.7269 recall=[0.876, 0.409, 0.603, 0.167, 0.281]
+[final] ddr        Macro-F1=0.4298 QWK=0.6920 recall=[0.996, 0.011, 0.424, 0.254, 0.496]

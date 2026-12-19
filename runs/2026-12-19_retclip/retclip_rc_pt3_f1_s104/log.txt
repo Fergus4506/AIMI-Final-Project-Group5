@@ -1,0 +1,23 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=2383 類別分布=[1221, 230, 627, 121, 184] aptos_val=421 aptos_test=700 idrid=455 ddr=3757
+[model] retclip stages=12 可訓練參數=21.27M SME=False USCG=False HDC=False MixStyle=False
+step   100 | ce=0.5961 | val F1=0.6351 QWK=0.8890 * | 72s
+step   200 | ce=0.3575 | val F1=0.5794 QWK=0.8601 | 83s
+step   300 | ce=0.2272 | val F1=0.7239 QWK=0.9046 * | 96s
+step   400 | ce=0.1153 | val F1=0.7262 QWK=0.9026 * | 108s
+step   500 | ce=0.0711 | val F1=0.7573 QWK=0.9107 * | 120s
+step   600 | ce=0.0668 | val F1=0.7304 QWK=0.9084 | 132s
+step   700 | ce=0.0445 | val F1=0.6982 QWK=0.9014 | 144s
+step   800 | ce=0.0423 | val F1=0.7350 QWK=0.9128 | 156s
+step   900 | ce=0.0446 | val F1=0.7025 QWK=0.8784 | 168s
+step  1000 | ce=0.0180 | val F1=0.7450 QWK=0.8943 | 180s
+step  1100 | ce=0.0121 | val F1=0.7147 QWK=0.8773 | 190s
+step  1200 | ce=0.0121 | val F1=0.7068 QWK=0.8876 | 199s
+step  1300 | ce=0.0068 | val F1=0.7046 QWK=0.8922 | 208s
+step  1400 | ce=0.0061 | val F1=0.6729 QWK=0.8753 | 217s
+step  1500 | ce=0.0075 | val F1=0.6906 QWK=0.8861 | 226s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1500 停止
+[final] aptos_val  Macro-F1=0.7573 QWK=0.9107 recall=[0.972, 0.625, 0.847, 0.571, 0.667]
+[final] aptos_test Macro-F1=0.7126 QWK=0.9259 recall=[1.0, 0.559, 0.864, 0.429, 0.611]
+[final] idrid      Macro-F1=0.5301 QWK=0.8026 recall=[0.829, 0.5, 0.776, 0.286, 0.312]
+[final] ddr        Macro-F1=0.4927 QWK=0.6865 recall=[0.984, 0.026, 0.395, 0.352, 0.679]

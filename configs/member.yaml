@@ -1,0 +1,147 @@
+# ===== 組員方法（凍結 RETFound-Green + 線性分類頭）加上 SSUG =====
+# 先執行 python -m src.prepare_member --stage data 產生 data/splits_member
+# python -m src.run_all --grid configs/member.yaml
+run_group: 2026-12-12_member
+
+backbones: [retfound_green]
+label_fracs: [0.1, 1.0]           # 組員回報的兩個比例；另有 0.05 / 0.2 / 0.4 可用
+seeds: [17, 42, 2026]             # 與組員的子集 seed 相同；100% 時三個 seed 只差在初始化與隨機順序
+
+common:                           # 所有 variant 共用：沿用組員協定
+  data: {splits_dir: data/splits_member, augment: false}
+  model: {train_mode: lp}
+  train: {class_weight: none, head_lr: 3.0e-3}   # 1e-3 時分類頭訓練不足；3e-3 只依對照組的 APTOS val 選出
+
+variants:
+  lp: {}                          # 對照組：同一套訓練流程（AdamW），不加 SSUG
+  lp_ssug35:                      # SME 0.35σ（z 已修正）+ USCG + HDC
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true}
+    hdc: {enabled: true}
+
+# 找出 lp_ssug35 下降原因用；只有用 --variants 指定時才會跑
+# 注意：backbone 全凍結且沒有門控時，HDC 沒有任何可訓練的對象（梯度為 0），所以「SME + HDC」等於「只加 SME」，不另外跑
+extra_variants:
+  lp_sme35:
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+  lp_sme35_uscg:
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true}
+  lp_sme35_uscg_both:             # 同 lp_sme35_uscg，另外評估「推論保留門控」，驗證下降是否來自訓練／推論不一致
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+  # --- 2026-12-13 整晚排程 ---
+  lp_ssug35_both:                 # 第 1 項：完整 SSUG，另外評估推論保留門控
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  pt3:                            # 第 2 項對照組：解凍最後 3 個 block + norm，其餘沿用組員協定（去重切分、無增強、無類別加權）
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}      # 沿用主網格 partial 的分類頭 lr；backbone lr 1e-4
+  pt3_ssug35:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  # --- 2026-12-13 全解凍 ---
+  # full 與 pt3 只差解凍範圍；full_llrd 再加逐層遞減學習率（最後一個 block 1e-4，第一個 block 約 4e-6）
+  # SSUG 版只跑一種學習率：事先決定用 full / full_llrd 中 APTOS val Macro-F1（兩比例 × 3 seed 平均）較高者，不看測試集
+  full:
+    model: {train_mode: full}
+    train: {head_lr: 1.0e-3}
+  full_llrd:
+    model: {train_mode: full}
+    train: {head_lr: 1.0e-3, layer_decay: 0.75}
+  full_ssug35:
+    model: {train_mode: full, grad_checkpoint: 8}   # 不開的話需 11.9 GB，超過顯示卡 10 GB
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  full_llrd_ssug35:
+    model: {train_mode: full, grad_checkpoint: 8}   # 不開的話需 11.9 GB，超過顯示卡 10 GB
+    train: {head_lr: 1.0e-3, layer_decay: 0.75}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  # --- 2026-12-13 門控初始值 0.1（論文 0.001）：與 pt3_ssug35 / full_llrd_ssug35 只差 init_strength ---
+  # 目的：原設定有些 seed 的最佳模型出現得早，門控還沒打開，無法判斷 USCG 本身有沒有用
+  pt3_ssug35_g01:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both, init_strength: 0.1}
+    hdc: {enabled: true}
+  full_llrd_ssug35_g01:
+    model: {train_mode: full, grad_checkpoint: 8}
+    train: {head_lr: 1.0e-3, layer_decay: 0.75}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both, init_strength: 0.1}
+    hdc: {enabled: true}
+  # --- 2026-12-14 類別加權 × 資料增強（2×2；對照組是已跑完的 pt3），不加 SSUG ---
+  # 事先決定：以 APTOS val Macro-F1（兩比例 × 3 seed 平均）挑設定，IDRiD / DDR 只用來回報
+  # 增強：裁切 0.85–1、水平／垂直翻轉、旋轉 ±15 度。組員前處理會把長方形原圖壓成正方形，
+  # 任意角度旋轉會轉動壓扁方向，產生測試集沒有的形狀，所以只用小角度
+  # 主要觀察：Macro-F1、第 3 級（Severe）與第 1 級（Mild）recall
+  pt3_cw:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3, class_weight: balanced}
+  pt3_aug:
+    data: {augment: true, rotate_interp: bilinear, rotate_deg: 15}
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+  pt3_cw_aug:
+    data: {augment: true, rotate_interp: bilinear, rotate_deg: 15}
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3, class_weight: balanced}
+  # --- 2026-12-14 有順序的損失函數（對照組是 pt3），不加 SSUG、類別加權、增強 ---
+  # 挑設定：APTOS val Macro-F1（兩比例 × 3 seed 平均）；比 pt3 高不到 0.01 視為沒有差別，不換主方法
+  # 主要觀察：Macro-F1、QWK、第 3 級 recall，以及真實第 3 級被判成第 2 級的比例
+  pt3_emd:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3, loss: ce_emd, emd_lambda: 1.0}
+  pt3_corn:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3, loss: corn}
+  # --- 2026-12-14 官方訓練程式的 SME（src/sme_official.py），其餘與 pt3_ssug35 相同 ---
+  # 比較：主要對 pt3_ssug35（只差 SME），其次對 pt3；看 APTOS val Macro-F1（兩比例 × 3 seed 平均）
+  # 只有 3 個 seed，屬於探索：即使較高也要用新 seed 驗證後才換主方法；測試集只用來回報
+  pt3_ssug_official:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, mode: official, n_bins: 256, band: [0.22, 0.45], smooth_band: 0.25, gamma: [0.8, 1.5]}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true}
+  # --- 2026-12-14 解凍深度（對照組是已跑完的 pt3 = 最後 3 個 block），不加 SSUG，10% / 100% ---
+  # 每組都解凍最後 k 個 block + 最後的 norm，其餘設定與 pt3 完全相同
+  # 事先決定：只看 APTOS val Macro-F1（兩比例 × 3 seed 平均）；比 pt3 高不到 0.01 視為沒有差別，維持 3 個 block
+  # 高 0.01 以上也只是候選，要用新 seed 驗證才換主方法；測試集只用來回報
+  # 同日另跑標註量曲線：pt3 在 5% / 20% / 40%（--variants pt3 --fracs 0.05 0.2 0.4），對照組員方法同 seed 的結果
+  pt1:
+    model: {train_mode: partial, unfreeze_blocks: 1}
+    train: {head_lr: 1.0e-3}
+  pt2:
+    model: {train_mode: partial, unfreeze_blocks: 2}
+    train: {head_lr: 1.0e-3}
+  pt6:
+    model: {train_mode: partial, unfreeze_blocks: 6}
+    train: {head_lr: 1.0e-3}
+  # --- 2026-12-15 提高 HDC 的 loss 占比：與 pt3_ssug35（λ=0.1）只差 hdc.lambda ---
+  # pt3_ssug35 的 log：訓練初期 CE 兩項合計約 1.5、HDC（emb+feat）約 0.15，λ=0.1 時 HDC 只占總 loss 約 1%
+  # λ=1 → 初期約 9%；λ=10 → 初期約 50%（CE 下降後占比會更高）
+  # 比較：主要對 pt3_ssug35，其次對 pt3；看 APTOS val Macro-F1（兩比例 × 3 seed 平均，推論略過門控與保留門控都列）
+  # 高 0.01 以上只是候選，要用新 seed 驗證才採用；測試集只用來回報
+  # 另外觀察：HDC 有沒有真的下降、門控強度；只有前 9 個 block 凍結，前面各層的 L_feat 只能靠門控降低
+  pt3_ssug35_hdc1:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true, lambda: 1.0}
+  pt3_ssug35_hdc10:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}
+    sme: {enabled: true, band: [0.0, 0.45], mode: relative, gamma: [0.35, 0.35], channel_shared: false}
+    uscg: {enabled: true, infer: both}
+    hdc: {enabled: true, lambda: 10.0}

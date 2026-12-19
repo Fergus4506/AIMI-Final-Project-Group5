@@ -1,0 +1,82 @@
+  retfound                       5%: aptos_val 0.500 aptos_test 0.498 idrid 0.323 ddr 0.305
+  retfound                      10%: aptos_val 0.522 aptos_test 0.542 idrid 0.346 ddr 0.308
+  retfound                      20%: aptos_val 0.577 aptos_test 0.578 idrid 0.365 ddr 0.335
+  retfound                      40%: aptos_val 0.618 aptos_test 0.626 idrid 0.408 ddr 0.354
+  retfound                     100%: aptos_val 0.665 aptos_test 0.671 idrid 0.385 ddr 0.397
+  clip_b16:pre                   5%: aptos_val 0.458 aptos_test 0.489 idrid 0.300 ddr 0.258
+  clip_b16:pre                  10%: aptos_val 0.466 aptos_test 0.509 idrid 0.289 ddr 0.251
+  clip_b16:pre                  20%: aptos_val 0.518 aptos_test 0.553 idrid 0.322 ddr 0.267
+  clip_b16:pre                  40%: aptos_val 0.573 aptos_test 0.596 idrid 0.353 ddr 0.279
+  clip_b16:pre                 100%: aptos_val 0.615 aptos_test 0.645 idrid 0.356 ddr 0.320
+  clip_b16:proj                  5%: aptos_val 0.436 aptos_test 0.487 idrid 0.278 ddr 0.264
+  clip_b16:proj                 10%: aptos_val 0.471 aptos_test 0.477 idrid 0.263 ddr 0.251
+  clip_b16:proj                 20%: aptos_val 0.538 aptos_test 0.557 idrid 0.309 ddr 0.272
+  clip_b16:proj                 40%: aptos_val 0.550 aptos_test 0.589 idrid 0.368 ddr 0.288
+  clip_b16:proj                100%: aptos_val 0.599 aptos_test 0.626 idrid 0.389 ddr 0.311
+clip_b16: val pre 0.540 / proj 0.535 → 選 pre
+  clip_l14:pre                   5%: aptos_val 0.492 aptos_test 0.507 idrid 0.285 ddr 0.218
+  clip_l14:pre                  10%: aptos_val 0.530 aptos_test 0.509 idrid 0.325 ddr 0.238
+  clip_l14:pre                  20%: aptos_val 0.587 aptos_test 0.569 idrid 0.378 ddr 0.250
+  clip_l14:pre                  40%: aptos_val 0.616 aptos_test 0.612 idrid 0.406 ddr 0.270
+  clip_l14:pre                 100%: aptos_val 0.663 aptos_test 0.642 idrid 0.429 ddr 0.294
+  clip_l14:proj                  5%: aptos_val 0.469 aptos_test 0.469 idrid 0.291 ddr 0.199
+  clip_l14:proj                 10%: aptos_val 0.526 aptos_test 0.509 idrid 0.324 ddr 0.210
+  clip_l14:proj                 20%: aptos_val 0.585 aptos_test 0.552 idrid 0.371 ddr 0.240
+  clip_l14:proj                 40%: aptos_val 0.629 aptos_test 0.607 idrid 0.403 ddr 0.254
+  clip_l14:proj                100%: aptos_val 0.646 aptos_test 0.634 idrid 0.427 ddr 0.268
+clip_l14: val pre 0.596 / proj 0.586 → 選 pre
+  flair:pre                      5%: aptos_val 0.673 aptos_test 0.673 idrid 0.467 ddr 0.401
+  flair:pre                     10%: aptos_val 0.685 aptos_test 0.669 idrid 0.462 ddr 0.408
+  flair:pre                     20%: aptos_val 0.724 aptos_test 0.683 idrid 0.538 ddr 0.434
+  flair:pre                     40%: aptos_val 0.777 aptos_test 0.700 idrid 0.511 ddr 0.419
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\clip_probe.py", line 255, in <module>
+    {"features": lambda: stage_features(a.models), "linear": stage_linear, "zeroshot": stage_zeroshot}[a.stage]()
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\clip_probe.py", line 193, in stage_linear
+    scores = {k: val_score(run(f"{m}:{k}")) for k in ("pre", "proj")}
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\clip_probe.py", line 193, in <dictcomp>
+    scores = {k: val_score(run(f"{m}:{k}")) for k in ("pre", "proj")}
+                           ^^^^^^^^^^^^^^^
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\clip_probe.py", line 186, in run
+    allres[spec] = run_linear(spec)
+                   ^^^^^^^^^^^^^^^^
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\ssug_cls\src\clip_probe.py", line 164, in run_linear
+    best, w, _ = s2.tune(sub, val, C_GRID)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\member_scripts\run_aptos_lp_stage2.py", line 166, in tune
+    weights, convergence = fit(train[1], train[2], c)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\s3345\OneDrive\Desktop\Graduate School\Research Project in Application of Artificial Intelligence on Medical Imaging\Final project\member_scripts\run_aptos_lp_stage2.py", line 93, in fit
+    raise RuntimeError(f"L-BFGS did not converge for C={c} (gradient={grad_inf})")
+RuntimeError: L-BFGS did not converge for C=100 (gradient=1.8571097748585904e-07)
+clip_b16: val pre 0.540 / proj 0.535 → 選 pre
+clip_l14: val pre 0.596 / proj 0.586 → 選 pre
+  flair:pre                      5%: aptos_val 0.673 aptos_test 0.673 idrid 0.467 ddr 0.401
+  flair:pre                     10%: aptos_val 0.685 aptos_test 0.669 idrid 0.462 ddr 0.408
+  flair:pre                     20%: aptos_val 0.724 aptos_test 0.683 idrid 0.538 ddr 0.434
+  flair:pre                     40%: aptos_val 0.777 aptos_test 0.700 idrid 0.511 ddr 0.419
+  flair:pre                    100%: aptos_val 0.798 aptos_test 0.723 idrid 0.529 ddr 0.450
+  flair:proj                     5%: aptos_val 0.692 aptos_test 0.656 idrid 0.543 ddr 0.433
+  flair:proj                    10%: aptos_val 0.723 aptos_test 0.676 idrid 0.552 ddr 0.476
+  flair:proj                    20%: aptos_val 0.746 aptos_test 0.666 idrid 0.533 ddr 0.420
+  flair:proj                    40%: aptos_val 0.783 aptos_test 0.693 idrid 0.546 ddr 0.439
+  flair:proj                   100%: aptos_val 0.802 aptos_test 0.695 idrid 0.501 ddr 0.456
+flair: val pre 0.741 / proj 0.763 → 選 proj
+  retfound+clip_b16:pre          5%: aptos_val 0.469 aptos_test 0.506 idrid 0.313 ddr 0.276
+  retfound+clip_b16:pre         10%: aptos_val 0.510 aptos_test 0.529 idrid 0.334 ddr 0.284
+  retfound+clip_b16:pre         20%: aptos_val 0.602 aptos_test 0.610 idrid 0.353 ddr 0.297
+  retfound+clip_b16:pre         40%: aptos_val 0.626 aptos_test 0.643 idrid 0.382 ddr 0.317
+  retfound+clip_b16:pre        100%: aptos_val 0.635 aptos_test 0.719 idrid 0.421 ddr 0.355
+  retfound+clip_l14:pre          5%: aptos_val 0.478 aptos_test 0.511 idrid 0.306 ddr 0.238
+  retfound+clip_l14:pre         10%: aptos_val 0.518 aptos_test 0.540 idrid 0.342 ddr 0.252
+  retfound+clip_l14:pre         20%: aptos_val 0.609 aptos_test 0.597 idrid 0.381 ddr 0.292
+  retfound+clip_l14:pre         40%: aptos_val 0.659 aptos_test 0.655 idrid 0.431 ddr 0.300
+  retfound+clip_l14:pre        100%: aptos_val 0.657 aptos_test 0.708 idrid 0.438 ddr 0.326
+  retfound+flair:proj            5%: aptos_val 0.651 aptos_test 0.661 idrid 0.521 ddr 0.431
+  retfound+flair:proj           10%: aptos_val 0.690 aptos_test 0.668 idrid 0.472 ddr 0.413
+  retfound+flair:proj           20%: aptos_val 0.728 aptos_test 0.705 idrid 0.533 ddr 0.434
+  retfound+flair:proj           40%: aptos_val 0.775 aptos_test 0.717 idrid 0.578 ddr 0.471
+  retfound+flair:proj          100%: aptos_val 0.788 aptos_test 0.732 idrid 0.555 ddr 0.476

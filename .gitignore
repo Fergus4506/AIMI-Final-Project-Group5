@@ -1,0 +1,13 @@
+# 模型權重與 checkpoint（太大，可依設定檔重訓）
+*.pt
+*.pth
+weights/
+# 影像快取與特徵（資料集有各自的使用條款，請自行下載後用 src.prepare_* 產生）
+data/cache/
+data/cache_member/
+data/features_member/
+__pycache__/
+*.pyc
+# CLIP 實驗：特徵快取與第三方程式（RET-CLIP repo 沒有 LICENSE，不轉散布）
+data/features_clip/
+third_party/

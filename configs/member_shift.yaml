@@ -1,0 +1,22 @@
+# ===== 資料集差異來源分析（2026-12-17）=====
+# 目的：RETFound-Green（pt3）換到 IDRiD、DDR 後分數掉很多，但風格增強（SME/SSUG、外部頻譜）都沒幫助。
+#   用三個不需重訓 backbone 的分析，判斷落差主要來自哪裡（見 src/shift_probe.py）：
+#   A. 只校正 5 個 logit 偏移量（用 50/100/200 張目標影像的標籤）→ 是不是判斷門檻 / 類別比例跑掉
+#   B. 凍結特徵，在目標資料集自己的標籤上做 5-fold 線性分類 → 特徵在目標資料集分不分得開
+#   C. 測試時互換風格（APTOS test 換成目標資料集的頻譜、目標影像換成 APTOS 的頻譜）→ 模型對風格敏不敏感
+# 這裡只重跑 pt3 並保留權重（先前的 run 為了省空間把 checkpoint 刪了）；設定與 configs/member_target.yaml 的 pt3 完全相同。
+run_group: 2026-12-17_shift
+
+backbones: [retfound_green]
+label_fracs: [0.1, 1.0]
+seeds: [17, 42, 2026]
+
+common:
+  data: {splits_dir: data/splits_member, augment: false, external: [idrid, idrid_hold, ddr_hold]}
+  model: {train_mode: lp}
+  train: {class_weight: none, head_lr: 3.0e-3, keep_checkpoints: true}
+
+variants:
+  pt3:
+    model: {train_mode: partial, unfreeze_last: 1}
+    train: {head_lr: 1.0e-3}

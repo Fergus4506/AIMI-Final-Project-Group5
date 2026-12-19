@@ -1,0 +1,22 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=130 類別分布=[64, 13, 35, 7, 11] aptos_val=366 aptos_test=733 idrid=455 ddr=3757
+[model] retfound_green stages=12 可訓練參數=5.33M SME=True USCG=False HDC=True MixStyle=False
+step   100 | ce_init=0.7568 ce_freq=0.7678 emb=0.2161 feat=0.1052 | val F1=0.4887 QWK=0.8410 * | 85s
+step   200 | ce_init=0.1010 ce_freq=0.1193 emb=0.1922 feat=0.0978 | val F1=0.5495 QWK=0.8658 * | 117s
+step   300 | ce_init=0.0038 ce_freq=0.0103 emb=0.0854 feat=0.0801 | val F1=0.5161 QWK=0.8486 | 148s
+step   400 | ce_init=0.0035 ce_freq=0.0066 emb=0.0520 feat=0.0734 | val F1=0.5501 QWK=0.8563 * | 180s
+step   500 | ce_init=0.0058 ce_freq=0.0108 emb=0.0361 feat=0.0689 | val F1=0.5472 QWK=0.8605 | 211s
+step   600 | ce_init=0.0040 ce_freq=0.0071 emb=0.0284 feat=0.0655 | val F1=0.4841 QWK=0.8542 | 243s
+step   700 | ce_init=0.0062 ce_freq=0.0151 emb=0.0271 feat=0.0651 | val F1=0.5296 QWK=0.8722 | 275s
+step   800 | ce_init=0.0000 ce_freq=0.0000 emb=0.0176 feat=0.0599 | val F1=0.5046 QWK=0.8517 | 307s
+step   900 | ce_init=0.0000 ce_freq=0.0003 emb=0.0135 feat=0.0566 | val F1=0.4926 QWK=0.8560 | 339s
+step  1000 | ce_init=0.0176 ce_freq=0.0239 emb=0.0174 feat=0.0587 | val F1=0.4922 QWK=0.8574 | 371s
+step  1100 | ce_init=0.0000 ce_freq=0.0000 emb=0.0126 feat=0.0561 | val F1=0.4978 QWK=0.8522 | 402s
+step  1200 | ce_init=0.0000 ce_freq=0.0000 emb=0.0096 feat=0.0533 | val F1=0.4933 QWK=0.8486 | 434s
+step  1300 | ce_init=0.0000 ce_freq=0.0000 emb=0.0086 feat=0.0519 | val F1=0.4936 QWK=0.8473 | 466s
+step  1400 | ce_init=0.0000 ce_freq=0.0000 emb=0.0077 feat=0.0507 | val F1=0.4908 QWK=0.8478 | 497s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1400 停止
+[final] aptos_val  Macro-F1=0.5501 QWK=0.8563 recall=[0.989, 0.486, 0.76, 0.053, 0.467]
+[final] aptos_test Macro-F1=0.5455 QWK=0.8581 recall=[0.978, 0.459, 0.755, 0.026, 0.576]
+[final] idrid      Macro-F1=0.4182 QWK=0.7466 recall=[0.752, 0.318, 0.628, 0.024, 0.594]
+[final] ddr        Macro-F1=0.4021 QWK=0.6878 recall=[0.912, 0.175, 0.423, 0.0, 0.54]

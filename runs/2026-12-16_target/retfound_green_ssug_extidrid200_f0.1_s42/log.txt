@@ -1,0 +1,37 @@
+[env] {'python': '3.11.16', 'platform': 'Windows-10-10.0.26300-SP0', 'torch': '2.14.1+cu126', 'cuda': '12.6', 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3080', 'timm': '1.0.32'}
+[data] train=238 類別分布=[122, 23, 63, 12, 18] aptos_val=421 aptos_test=700 idrid=455 idrid_hold=255 ddr_hold=3557
+[model] retfound_green stages=12 可訓練參數=6.66M SME=True USCG=True HDC=True MixStyle=False
+[sme] external 統計量來自 data/splits_member/idrid_add200.csv（200 張，不用標籤）
+step   100 | ce_init=0.6024 ce_freq=0.6084 emb=0.2215 feat=0.1055 gate=0.9995 gate_s=0.0010 | val F1=0.5158 QWK=0.8199 * | 保留門控 F1=0.5164 QWK=0.8181 * | 154s
+step   200 | ce_init=0.0328 ce_freq=0.0375 emb=0.1859 feat=0.0978 gate=0.9994 gate_s=0.0012 | val F1=0.5251 QWK=0.8330 * | 保留門控 F1=0.5251 QWK=0.8330 * | 237s
+step   300 | ce_init=0.0018 ce_freq=0.0012 emb=0.0799 feat=0.0793 gate=0.9991 gate_s=0.0016 | val F1=0.5410 QWK=0.8465 * | 保留門控 F1=0.5387 QWK=0.8457 * | 404s
+step   400 | ce_init=0.0001 ce_freq=0.0001 emb=0.0351 feat=0.0659 gate=0.9984 gate_s=0.0026 | val F1=0.5169 QWK=0.8201 | 保留門控 F1=0.5204 QWK=0.8270 | 562s
+step   500 | ce_init=0.0001 ce_freq=0.0001 emb=0.0226 feat=0.0577 gate=0.9908 gate_s=0.0111 | val F1=0.5078 QWK=0.8170 | 保留門控 F1=0.5130 QWK=0.8258 | 766s
+step   600 | ce_init=0.0001 ce_freq=0.0001 emb=0.0143 feat=0.0413 gate=0.9267 gate_s=0.0811 | val F1=0.5303 QWK=0.8069 | 保留門控 F1=0.5165 QWK=0.8168 | 923s
+step   700 | ce_init=0.0400 ce_freq=0.0442 emb=0.0165 feat=0.0341 gate=0.8609 gate_s=0.1576 | val F1=0.5953 QWK=0.8388 * | 保留門控 F1=0.5835 QWK=0.8443 * | 1083s
+step   800 | ce_init=0.0051 ce_freq=0.0079 emb=0.0164 feat=0.0375 gate=0.8634 gate_s=0.1555 | val F1=0.5052 QWK=0.8215 | 保留門控 F1=0.5299 QWK=0.8187 | 1247s
+step   900 | ce_init=0.0000 ce_freq=0.0000 emb=0.0071 feat=0.0331 gate=0.8527 gate_s=0.1680 | val F1=0.5185 QWK=0.8092 | 保留門控 F1=0.5018 QWK=0.8118 | 1432s
+step  1000 | ce_init=0.0000 ce_freq=0.0000 emb=0.0051 feat=0.0306 gate=0.8418 gate_s=0.1809 | val F1=0.5172 QWK=0.8126 | 保留門控 F1=0.5050 QWK=0.8063 | 1620s
+step  1100 | ce_init=0.0000 ce_freq=0.0000 emb=0.0042 feat=0.0284 gate=0.8310 gate_s=0.1943 | val F1=0.5236 QWK=0.8190 | 保留門控 F1=0.5037 QWK=0.7991 | 1821s
+step  1200 | ce_init=0.0000 ce_freq=0.0000 emb=0.0036 feat=0.0265 gate=0.8200 gate_s=0.2090 | val F1=0.5268 QWK=0.8208 | 保留門控 F1=0.5083 QWK=0.8033 | 2035s
+step  1300 | ce_init=0.0000 ce_freq=0.0000 emb=0.0032 feat=0.0244 gate=0.8089 gate_s=0.2247 | val F1=0.5361 QWK=0.8378 | 保留門控 F1=0.4903 QWK=0.7966 | 2248s
+step  1400 | ce_init=0.0000 ce_freq=0.0000 emb=0.0030 feat=0.0223 gate=0.7973 gate_s=0.2422 | val F1=0.5465 QWK=0.8488 | 保留門控 F1=0.5202 QWK=0.8281 | 2458s
+step  1500 | ce_init=0.0000 ce_freq=0.0000 emb=0.0027 feat=0.0208 gate=0.7868 gate_s=0.2577 | val F1=0.5235 QWK=0.8374 | 保留門控 F1=0.4954 QWK=0.7984 | 2732s
+step  1600 | ce_init=0.0000 ce_freq=0.0000 emb=0.0024 feat=0.0193 gate=0.7770 gate_s=0.2725 | val F1=0.5192 QWK=0.8332 | 保留門控 F1=0.5029 QWK=0.8022 | 2944s
+step  1700 | ce_init=0.0000 ce_freq=0.0000 emb=0.0023 feat=0.0180 gate=0.7676 gate_s=0.2866 | val F1=0.5191 QWK=0.8332 | 保留門控 F1=0.4984 QWK=0.8069 | 3152s
+[early stop] 連續 1000 步 val Macro-F1 沒有進步，於 step 1700 停止
+[final] aptos_val  Macro-F1=0.5953 QWK=0.8388 recall=[0.94, 0.45, 0.775, 0.286, 0.455]
+[final] aptos_test Macro-F1=0.5914 QWK=0.8771 recall=[0.978, 0.559, 0.717, 0.171, 0.519]
+[final] idrid      Macro-F1=0.4258 QWK=0.7409 recall=[0.907, 0.227, 0.474, 0.143, 0.453]
+[final] idrid_hold Macro-F1=0.4127 QWK=0.7309 recall=[0.944, 0.083, 0.489, 0.149, 0.417]
+[final] ddr_hold   Macro-F1=0.3444 QWK=0.6290 recall=[0.92, 0.117, 0.204, 0.06, 0.538]
+[infer] ckpt_skip aptos_val  略過門控 F1=0.5953 保留門控 F1=0.5835
+[infer] ckpt_skip aptos_test 略過門控 F1=0.5914 保留門控 F1=0.5992
+[infer] ckpt_skip idrid      略過門控 F1=0.4258 保留門控 F1=0.4292
+[infer] ckpt_skip idrid_hold 略過門控 F1=0.4127 保留門控 F1=0.4350
+[infer] ckpt_skip ddr_hold   略過門控 F1=0.3444 保留門控 F1=0.3455
+[infer] ckpt_gate aptos_val  略過門控 F1=0.5953 保留門控 F1=0.5835
+[infer] ckpt_gate aptos_test 略過門控 F1=0.5914 保留門控 F1=0.5992
+[infer] ckpt_gate idrid      略過門控 F1=0.4258 保留門控 F1=0.4292
+[infer] ckpt_gate idrid_hold 略過門控 F1=0.4127 保留門控 F1=0.4350
+[infer] ckpt_gate ddr_hold   略過門控 F1=0.3444 保留門控 F1=0.3455
